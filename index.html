@@ -1268,7 +1268,7 @@
     .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
-  <link rel="stylesheet" href="style.css?v=62693e65" />
+  <link rel="stylesheet" href="style.css?v=e97bf0fd" />
   <script>
     (() => {
       let m = 'dark';
@@ -1441,6 +1441,7 @@
               </div>
               <div class="progress-actions">
                 <button type="button" id="btnStopScan" class="btn-scan-ctrl stop hidden">중지</button>
+                <button type="button" id="btnCheck" class="btn-scan-ctrl">이미지 점검</button>
                 <button type="button" id="btnRescan" class="btn-scan-ctrl">다시 스캔</button>
               </div>
             </div>
@@ -1691,11 +1692,37 @@
       update();
     })();
   </script>
+  <!-- 이미지 점검 -->
+  <dialog class="guide" id="check" aria-labelledby="checkTitle">
+    <div class="guide-head">
+      <h2 id="checkTitle">이미지 점검</h2>
+      <button type="button" id="btnCheckClose" class="btn-sheet-close" aria-label="점검 창 닫기">✕</button>
+    </div>
+    <div class="guide-body">
+      <div class="hidden" id="checkProgress">
+        <div class="check-status-row"><span id="checkStatus" role="status"></span><button type="button" id="btnCheckStop" class="btn-scan-ctrl stop">그만하기</button></div>
+        <div class="progress-track"><div class="progress-fill" id="checkFill"><svg viewBox="-13 -13 26 26" aria-hidden="true"><circle class="yarn-ball" r="13"/><g class="yarn-strand"><path d="M-10.500-5.500C-5-9.500 3-9.500 9.500-6.500M-12 0C-6-5 4-5.500 11.800-2.500"/><path d="M-7.500 9C-6 3 0-1.500 6.500-1.800M-2 11.800C-1 6.500 3.500 2.500 10 2"/></g></svg></div></div>
+      </div>
+      <div id="checkResult"></div>
+      <div class="check-dup hidden" id="checkDup">
+        <h3>중복 이미지 찾기</h3>
+        <p>이름은 다른데 그림이 같은 이미지를 찾아요. 기기 파일은 어디로도 전송되지 않아요.</p>
+        <div class="prompt-actions">
+          <button type="button" id="btnDupOnline" class="btn-sm-ghost">올린 이미지에서 찾기</button>
+          <button type="button" id="btnDupFiles" class="btn-sm-ghost">기기 파일에서 찾기</button>
+          <input type="file" id="dupInput" accept="image/*" multiple hidden />
+        </div>
+        <div class="dup-status" id="dupStatus" role="status"></div>
+        <div id="dupResult"></div>
+      </div>
+    </div>
+  </dialog>
+
   <!-- 사용법 -->
   <dialog class="guide" id="guide" aria-labelledby="guideTitle">
     <div class="guide-head">
       <h2 id="guideTitle">사용법</h2>
-      <button type="button" id="btnGuideClose" aria-label="사용법 닫기">✕</button>
+      <button type="button" id="btnGuideClose" class="btn-sheet-close" aria-label="사용법 닫기">✕</button>
       <div class="seg-group" role="group" aria-label="도구 고르기">
         <button type="button" class="seg-btn" data-guide="viewer">이미지 미리보기</button>
         <button type="button" class="seg-btn" data-guide="prompt">프롬프트 압축</button>
@@ -1729,6 +1756,10 @@
           <details>
             <summary>이미지가 안 나와요</summary>
             <p>이미지 하나의 주소를 브라우저에서 직접 열어보세요. 열리지 않으면 주소가 틀렸거나 아직 올라가지 않은 거예요. 열리는데도 안 나오면 대소문자, 확장자, 숫자 자릿수(<code>1</code>과 <code>01</code>)가 맞는지 확인해요.</p>
+          </details>
+          <details>
+            <summary>빠진 이미지나 중복 이미지를 찾을 수 있나요?</summary>
+            <p>미리보기를 시작한 뒤 보기 옵션에 있는 <b>이미지 점검</b>을 눌러요. 빠진 번호와, webp 대신 png 같은 다른 확장자로 올린 이미지를 알려줘요. 같은 그림이 두 번 들어갔는지도 확인할 수 있어요.</p>
           </details>
           <details>
             <summary>'조합 일부만 확인'이라고 나와요</summary>
@@ -1960,6 +1991,7 @@
         const div = document.createElement('div');
         div.className = `toast ${type}`;
         div.textContent = msg;
+        (document.querySelector('dialog[open]') || document.body).appendChild(els.toastContainer);
         els.toastContainer.appendChild(div);
         setTimeout(() => div.remove(), 2400);
       }
@@ -1973,16 +2005,16 @@
           .replace(/'/g, '&#39;');
       }
 
-      function copyToClipboard(text) {
+      function copyToClipboard(text, host = document.body) {
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
         ta.style.top = '-9999px';
-        document.body.appendChild(ta);
+        host.appendChild(ta);
         ta.select();
         let ok = false;
         try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        document.body.removeChild(ta);
+        ta.remove();
         return ok;
       }
 
@@ -3660,7 +3692,7 @@
         updatePromptStats();
       }
 
-      window.workshop = { copyToClipboard, showToast };
+      window.workshop = { state, buildUrl, createLazyCursor, probeSingleUrl, detectServerMode, copyToClipboard, showToast, escapeHtml };
       init();
     })();
   </script>
@@ -3679,5 +3711,6 @@
   </script>
   <script src="prompt.js?v=21746051"></script>
   <script src="guide.js?v=7ca93919"></script>
+  <script src="check.js?v=e11ca2d8"></script>
 </body>
 </html>

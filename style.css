@@ -380,7 +380,7 @@
   .guide-head h2 { margin: 0; font-size: 18px; }
   .guide-head .seg-group { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; margin-right: 4px; }
   .guide-head .seg-btn { min-height: 40px; }
-  #btnGuideClose { width: 42px; height: 42px; font-size: 16px; color: var(--text-sub); border-radius: 50%; }
+  .btn-sheet-close { width: 42px; height: 42px; font-size: 16px; color: var(--text-sub); border-radius: 50%; }
   .guide-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 32px; word-break: keep-all; overflow-wrap: anywhere; }
   .guide-intro { margin: 0 0 18px; font-size: 15px; color: var(--text-sub); }
   .guide-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
@@ -413,4 +413,24 @@
 @media (max-width: 400px) {
   :root[data-site][data-mode] .header-actions button { padding-inline: 5px; }
   :root[data-site][data-mode] .app-header { gap: 6px; }
+}
+
+/* ---------- 이미지 점검 ---------- */
+:root[data-site][data-mode] {
+  .progress-actions { flex-wrap: wrap; }
+  .check-status-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 14.5px; color: var(--text-sub); }
+  .check-summary { margin: 0 0 14px; font-size: 16px; }
+  .check-item-box { margin-bottom: 12px; padding: 14px 16px; border-radius: 12px; background: var(--bg-main); font-size: 14.5px; }
+  .check-item-box h3, .check-dup h3 { margin: 0; font-size: 15.5px; }
+  .check-item-box.warn h3 { color: var(--warn); }
+  .check-item-box.ok h3 { color: var(--point); }
+  .check-item-box p, .check-dup p, .check-more p { margin: 4px 0 0; font-size: 14px; color: var(--text-sub); }
+  #check ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  #check li { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 6px 0; font-size: 14.5px; }
+  #check li span { color: var(--text-sub); }
+  .check-more { margin: 4px 0 12px; font-size: 14px; }
+  .check-more summary { min-height: 40px; padding: 9px 0; font-weight: 600; color: var(--text-sub); cursor: pointer; }
+  .check-dup { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .dup-status:not(:empty) { margin-top: 12px; font-size: 14px; color: var(--text-sub); }
+  #dupResult:not(:empty) { margin-top: 14px; }
 }
