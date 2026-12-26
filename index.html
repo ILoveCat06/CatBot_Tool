@@ -1267,7 +1267,7 @@
     .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
-  <link rel="stylesheet" href="designs/skins.css?v=66b60ad3" />
+  <link rel="stylesheet" href="designs/skins.css?v=ed178c76" />
   <script>
     (() => {
       let m = 'dark';
@@ -3093,6 +3093,7 @@
         els.inlineCustomBar.classList.add('hidden');
         setEditorCollapsed(false);
         syncVariablesFromUrl();
+        renderVariableCards();
         if (window.location.hash) {
           try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
         }

@@ -97,6 +97,56 @@ BALL = ('<circle class="yarn-ball" r="13"/>'
 # 로고에만 붙는 귀 (굴러가는 뭉치에는 없음)
 EARS = '<path class="yarn-ear" d="M-11.500-5L-10.800-15.200Q-10.600-16.600-9.400-15.900L-1.500-11.500zM11.500-5L10.800-15.200Q10.600-16.600 9.400-15.900L1.500-11.500z"/>'
 
+SCROLL_JS = """  <script>
+    (() => {
+      const grid = document.querySelector('.toolbar-grid');
+      const bar = document.getElementById('toolScroll');
+      let hideTimer = 0;
+      let dragging = false;
+      const range = () => grid.scrollWidth - grid.clientWidth;
+
+      const update = () => {
+        const max = range();
+        const has = max > 2;
+        bar.classList.toggle('is-off', !has);
+        grid.classList.toggle('more-left', has && grid.scrollLeft > 2);
+        grid.classList.toggle('more-right', has && grid.scrollLeft < max - 2);
+        if (!has) return;
+        const size = grid.clientWidth / grid.scrollWidth;
+        const p = Math.min(1, Math.max(0, grid.scrollLeft / max));
+        bar.style.setProperty('--size', size);
+        bar.style.setProperty('--left', p * (1 - size));
+        bar.style.setProperty('--turn', `${grid.scrollLeft * 4}deg`);
+      };
+      const wake = () => {
+        bar.classList.add('is-active');
+        clearTimeout(hideTimer);
+        if (!dragging) hideTimer = setTimeout(() => bar.classList.remove('is-active'), 900);
+      };
+      const moveTo = (x) => {
+        const r = bar.getBoundingClientRect();
+        const size = grid.clientWidth / grid.scrollWidth;
+        const left = (x - r.left) / r.width - size / 2;
+        grid.scrollLeft = (left / (1 - size)) * range();
+        wake();
+      };
+
+      grid.addEventListener('scroll', () => { update(); wake(); }, { passive: true });
+      bar.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        bar.setPointerCapture(e.pointerId);
+        moveTo(e.clientX);
+      });
+      bar.addEventListener('pointermove', (e) => { if (dragging) moveTo(e.clientX); });
+      ['pointerup', 'pointercancel'].forEach((t) => bar.addEventListener(t, () => { dragging = false; wake(); }));
+
+      const ro = new ResizeObserver(update);
+      [grid, ...grid.children].forEach((el) => ro.observe(el));
+      update();
+    })();
+  </script>
+"""
+
 def yarn(page):
     def put(old, new):
         nonlocal page
@@ -118,6 +168,13 @@ def yarn(page):
         '<path class="yarn-tail thread" pathLength="1" d="M20 46c10-5 16 3 28 0s18-3 30 0 18 3 30 0 18-3 30 0 18 2 30 0 18-1 32 0"/>'
         f'<g class="roll"><g transform="translate(0 47)"><g class="shrink"><g transform="translate(0 -19.500) scale(1.500)"><g class="spin">{BALL}</g></g></g></g></g>'
         '</svg><span>이미지를 찾고 있어요</span></div>')
+    # 보기 옵션을 옆으로 미는 바. 움직이는 동안에만 털실공이 나타남
+    put('          <div class="progress-section">', f'''          <div class="tool-scroll yarn-only" id="toolScroll" aria-hidden="true">
+            <div class="tool-scroll-thumb"></div>
+            <svg class="tool-scroll-ball" viewBox="-13 -13 26 26">{BALL}</svg>
+          </div>
+          <div class="progress-section">''')
+    put('  <div class="toast-container"', SCROLL_JS + '  <div class="toast-container"')
     put('        await detectServerMode();', "        els.mainGrid.innerHTML = '';\n        els.tabViewer.classList.add('is-detecting');\n"
         "        await detectServerMode();\n        els.tabViewer.classList.remove('is-detecting');")
     return page
