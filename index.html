@@ -1268,7 +1268,7 @@
     .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
-  <link rel="stylesheet" href="style.css?v=d32cdd54" />
+  <link rel="stylesheet" href="style.css?v=865ae7d8" />
   <script>
     (() => {
       let m = 'dark';
@@ -1569,6 +1569,12 @@
           </div>
           <div class="field-note" id="aiTargetNote" role="status"></div>
 
+          <div class="field-label">결과 모양</div>
+          <div class="seg-group level-seg shape-seg" id="aiShape" role="group" aria-label="결과 모양">
+            <button type="button" class="seg-btn" data-shape="list">항목으로 정리<small>제목과 기호 사용</small></button>
+            <button type="button" class="seg-btn" data-shape="keep">원본 모양 유지<small>글만 줄이기</small></button>
+          </div>
+
           <div class="field-label">압축 정도</div>
           <div class="seg-group level-seg" id="aiLevel" role="group" aria-label="압축 정도">
             <button type="button" class="seg-btn" data-level="light">가볍게<small>문장 유지</small></button>
@@ -1579,6 +1585,7 @@
           <div class="field-label">꼭 남길 것</div>
           <div class="toggle-row" id="aiKeep" role="group" aria-label="꼭 남길 것">
             <button type="button" class="toggle-btn" data-keep="name">이름·호칭</button>
+            <button type="button" class="toggle-btn" data-keep="relation">관계·사건</button>
             <button type="button" class="toggle-btn" data-keep="speech">말투 예시</button>
             <button type="button" class="toggle-btn" data-keep="ban">금지 사항</button>
             <button type="button" class="toggle-btn" data-keep="status">상태창 형식</button>
@@ -3546,6 +3553,6 @@
       markMode();
     })();
   </script>
-  <script src="prompt.js?v=4244f055"></script>
+  <script src="prompt.js?v=21746051"></script>
 </body>
 </html>

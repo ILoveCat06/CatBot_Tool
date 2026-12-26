@@ -336,6 +336,7 @@
   .toggle-btn[aria-pressed="true"] { background: var(--tint); border-color: var(--point); color: var(--point); }
   .level-seg { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 12px; }
   .level-seg .seg-btn { min-height: 52px; font-size: 14.5px; line-height: 1.3; }
+  .shape-seg { grid-template-columns: repeat(2, 1fr); }
   .level-seg small { display: block; font-size: 12.5px; font-weight: 500; opacity: .85; }
 
   .btn-wide { display: block; width: 100%; margin-top: 22px; }
@@ -351,6 +352,7 @@
   .report-line.ok::before { content: "✓"; color: var(--point); }
   .report-line.warn { color: var(--warn); }
   .report-line.warn::before { content: "!"; left: 6px; }
+  .report-line.info::before { content: "i"; left: 7px; color: var(--text-sub); }
   .report-line.note { padding-left: 0; margin-top: 4px; color: var(--text-sub); }
   .report-items { display: block; margin-top: 2px; color: var(--text-main); overflow-wrap: anywhere; }
 
