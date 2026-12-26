@@ -3,14 +3,15 @@ from hashlib import md5
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 s = (root / 'index.html').read_text(encoding='utf-8')
-SKINS = [('', '원본'), ('studio', '작업실'), ('gallery-a', '갤러리 A'),
-         ('gallery-b', '갤러리 B'), ('gallery-c', '갤러리 C')]
+SKINS = [('', '원본'), ('gallery-c', 'C 지금'), ('gallery-c1', 'C-1 카드'), ('gallery-c2', 'C-2 순서'),
+         ('gallery-c3', 'C-3 아래 메뉴'), ('studio', '작업실')]
 ver = md5((root / 'designs/skins.css').read_bytes()).hexdigest()[:8]  # 바뀐 디자인이 바로 보이도록
 early = """<script>
     (() => {
       const names = %s;
       let d = new URLSearchParams(location.search).get('d');
       if (d === null) { try { d = localStorage.getItem('chatbot_tool_preview_skin'); } catch (e) {} }
+      if (d === null || (d && !names.includes(d))) d = 'gallery-c';
       if (d && names.includes(d)) document.documentElement.dataset.skin = d;
       let m = 'dark';
       try { m = localStorage.getItem('chatbot_tool_mode') || 'dark'; } catch (e) {}
