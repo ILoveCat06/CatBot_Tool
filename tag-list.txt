@@ -300,6 +300,7 @@ double_bun|buns|double_buns|double_hair_bun|hair_buns|odango|twin_bun|twin_buns
 shiny_skin|glistening_skin
 makeup|make-up|make_up
 mask|masks
+facial_hair
 dress_shirt
 pov|male_pov
 black_shorts
@@ -378,6 +379,7 @@ blue_shirt|blue_blouse
 from_above|aerial_view|viewed_from_above|view_from_above
 phone|telephone
 headphones|headphone
+facial_mark|facial_marking|facial_markings|facial_marks
 embarrassed|embarassed|embarrased|embarrassing|embarrassment
 non-web_source
 military_uniform
@@ -544,6 +546,7 @@ shoulder_armor|shoulder_armour
 pointing
 outstretched_arm|arm_outstretched
 sneakers|tennis_shoes
+aged_down|de-aged|younger
 hat_ribbon|hatband|hat_ribbons
 tiara
 >_<|><
@@ -625,7 +628,7 @@ knees_up
 cherry_blossoms|cherry_blossom|cherry_trees|sakura_blossoms
 child|children|kids
 armband|arm_band|armbands
-scar_on_face
+scar_on_face|facial_scar
 box|boxes
 wristband|wrist_band|wrist_bands|wristbands
 steam
@@ -1033,6 +1036,7 @@ black_bodysuit
 dog_girl
 rabbit|bunny|rabbits
 shield|shields
+aged_up|older
 mug
 wooden_floor|hardwood_floor
 machinery
@@ -1349,7 +1353,6 @@ yokozuwari
 cabbie_hat
 microskirt
 white_capelet
-saliva_trail|saliva_string
 spoken_question_mark
 food-themed_hair_ornament|food_hair_ornament|food_themed_hair_ornament
 confetti
@@ -1742,6 +1745,7 @@ french_kiss|tongue_kiss
 shoulder_blades
 thumbs_up
 >:)
+facial_tattoo|face_tattoo|facial_tattoos
 watercraft
 brown_sweater
 princess_carry|bridal_carry
@@ -1787,7 +1791,6 @@ lolita_hairband|lolita_headband
 textless_version|textless
 nervous_sweating|cold_sweat|sweating_profusely
 animal_on_head
-male_penetrated
 marker_(medium)|copics
 anniversary
 red_eyeshadow
@@ -2256,7 +2259,7 @@ black_tail
 hair_pulled_back
 two-tone_fur
 flower_field
-expressions
+expressions|facial_expressions
 suit_jacket|dress_jacket
 pillar|pillars
 short_necktie|mini_necktie
@@ -3373,7 +3376,6 @@ hiding
 short_bangs
 owl
 santa_dress
-ejaculating_while_penetrated
 bubble_tea|boba_tea
 long_hair_between_eyes
 gold_bracelet
@@ -3937,6 +3939,7 @@ phimosis
 stripper_pole
 tuxedo
 tokkuri|sake_pottery_bottle
+teardrop_facial_mark
 nose_bubble|snot_bubble
 pulling_another's_clothes|pulled_by_another
 pant_suit|pants_suit|pantsuit
@@ -4438,6 +4441,7 @@ column_lineup
 holding_leaf
 prehensile_hair
 health_bar|hp_bar|lifebar
+star_facial_mark
 slap_mark|spank_mark
 thigh_cutout
 2015
@@ -4531,6 +4535,7 @@ timestamp|time_stamp
 d-pad_hair_ornament
 sleep_mask|sleeping_mask
 air_conditioner|a/c|aircon
+fake_facial_hair
 respirator
 choko_(cup)|sake_cup
 curled_fingers
@@ -4868,6 +4873,7 @@ blue_border
 black_garter_belt
 unworn_bikini_top|bikini_top_removed
 green_capelet
+heart_facial_mark
 rainbow_gradient
 unworn_boots|boots_removed
 gym|gymnasium
@@ -4899,6 +4905,7 @@ cowboy_western|western
 heart_tail|heart_tails|tail_heart
 :x
 red_tank_top
+crescent_facial_mark
 cow_boy
 juice
 ketchup
@@ -8003,6 +8010,7 @@ recurring_image|copy-paste|copy-pasted|copy-pasting
 implied_extra_ears|pointless_headphones
 tactile_paving
 checkered_hairband
+circle_facial_mark
 pink_sweater_vest
 lead_pipe
 ;(
@@ -8576,6 +8584,7 @@ stuffed_bird
 poi
 swallowing
 fox_hair_ornament
+triangle_facial_mark
 shuangyaji
 laboratory
 gorilla
@@ -8631,6 +8640,7 @@ comic_panel_redraw|manga_panel_redraw
 barcode_scanner
 holding_mallet
 c-string
+alternate_facial_hair
 long_fingers
 a_(phrase)|a
 leopard_girl
@@ -9246,6 +9256,7 @@ ponytail_with_braided_base
 choshanland_plushy_(arknights)
 holding_petal
 body_pillow
+happy_facial
 rpg_(weapon)|rpg
 pankou|chinese_knot_button|frog_button
 grey_hakama
@@ -9347,7 +9358,7 @@ treasure
 pink_diamond_765_(idolmaster)|pink_diamond_765
 funnels_(gundam)|funnels
 for_adoption
-autofacial
+autofacial|self_facial
 bell-bottoms|bellbottoms|flare_pants|flares_(pants)|wide-leg_pants
 one_arm_handstand|single_handstand|standing_on_one_hand
 whale_hat
@@ -11848,6 +11859,7 @@ tanline_peek
 white_wolf
 h&k_psg1
 sneaking
+cross_facial_mark
 doughnut_innertube
 breakdance
 alpaca_girl
@@ -13402,6 +13414,7 @@ double_cheek_kiss
 omega_symbol
 bobby_pin
 toyota_sprinter_trueno
+diamond_facial_mark
 character_hat
 green_corset
 layer_cake
@@ -13867,6 +13880,7 @@ frilled_corset
 tic-tac-toe
 tying_another's_hair
 key_hair_ornament
+blonde_facial_hair
 porsche_911
 valve
 steyr_aug
@@ -15227,6 +15241,7 @@ minnie_mouse_ears
 fn_fnc
 pinstripe_thighhighs
 bcy_username
+black_facial_hair
 grey_headband
 trench
 seafood
@@ -15453,6 +15468,7 @@ bell_tower
 nissan_skyline_r34
 broken_umbrella
 print_male_swimwear
+simulated_facial
 shoulder_angel
 chinese_empire
 karuta_(card_game)
@@ -15477,6 +15493,7 @@ holding_pinwheel
 sleeveless_jumpsuit
 type_97_chi-ha
 aa-12
+facial_recognition
 gangsta_hold
 ginyu_force_pose
 blood_on_shoes
@@ -16254,6 +16271,7 @@ ganbaruzoi
 camouflage_tank_top
 wii_u
 kettle_helm
+flower_facial_mark
 agni_gandiva
 headache
 item_(toaru)
@@ -16501,6 +16519,7 @@ bonfire_(dark_souls)
 shendyt
 diamond_choker
 argentinian_flag
+white_facial_hair
 pretzel_pose
 biting_tongue
 pommel_tassel
@@ -16697,6 +16716,7 @@ fireman's_carry
 bong
 leather_bikini
 akademeia_uniform
+purple_facial_hair
 starting_brighty_(idolmaster)
 lap_pov
 wooden_bathtub
@@ -17698,6 +17718,7 @@ cutting_out_below_the_eyes_is_hot_(meme)
 whirlpool
 m1_abrams
 steyr_iws_2000
+red_facial_hair
 skull_ring
 body_soaping
 crux_(constellation)
@@ -17762,6 +17783,7 @@ walrus
 sideless_bangs
 scarab
 rest_in_peace_(phrase)
+brown_facial_hair
 claymore_(sword)
 detergent
 armrest
