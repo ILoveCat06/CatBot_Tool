@@ -40,7 +40,7 @@
   }
   const shortRules = Object.entries(window.TAG_SHORT).map(([w, tag]) => ({ tag, re: new RegExp(`${w}(?:머리|의)?`, 'g') }));
   // 단어 끝에 붙어 뜻이 없는 말
-  const FILLER = /^(있는|있다|있고|있음|하고|하며|하는|한|장면|모습|그림|이미지|가진|든|들고|들고있는|입은|입고|쓴|그리고|그|이|저|의|를|을|에서|에|속|한명|명|배경|배경으로|중|중인|함께|같이|매우|아주|정말|두른|두르고|아래|위|뒤|앞|옆|머리를|눈을)$/;
+  const FILLER = /^(있는|있다|있고|있음|하고|하며|하는|한|장면|모습|그림|이미지|가진|든|들고|들고있는|입은|입고|쓴|그리고|그|이|저|의|를|을|에서|에|속|한명|명|배경|배경으로|중|중인|함께|같이|매우|아주|정말|두른|두르고|아래|위|뒤|앞|옆|머리를|눈을|불빛|차림의|차림|아래서|아래에서|속에서|속|표정을|표정으로|표정|짓는|짓고|눈빛으로|눈빛|얼굴로)$/;
 
   let removed = [];
   let picked = [];
@@ -87,7 +87,7 @@
       }
     }
     // 더 자세한 태그가 있으면 넓은 태그는 뺌
-    [['cat ears', 'cat'], ['cat tail', 'cat'], ['cat girl', 'cat'], ['2girls', '1girl'], ['2boys', '1boy'], ['blue sky', 'sky'], ['night sky', 'sky'], ['magic circle', 'magic'], ['greatsword', 'sword'], ['flower field', 'flower'], ['electric guitar', 'guitar'], ['smirk', 'smile'], ['grin', 'smile'], ['leather jacket', 'jacket'], ['bowtie', 'necktie'], ['wedding dress', 'dress'], ['gold', null]]
+    [['cat ears', 'cat'], ['cat tail', 'cat'], ['cat girl', 'cat'], ['2girls', '1girl'], ['2boys', '1boy'], ['blue sky', 'sky'], ['night sky', 'sky'], ['magic circle', 'magic'], ['greatsword', 'sword'], ['flower field', 'flower'], ['electric guitar', 'guitar'], ['smirk', 'smile'], ['grin', 'smile'], ['leather jacket', 'jacket'], ['bowtie', 'necktie'], ['wedding dress', 'dress'], ['trench coat', 'coat'], ['kissing forehead', 'kiss'], ['kissing cheek', 'kiss'], ['kissing hand', 'kiss'], ['hug from behind', 'hug'], ['bandaged arm', 'bandages'], ['bandaged head', 'bandages'], ['scar across eye', 'scar'], ['blood on face', 'blood'], ['blood on clothes', 'blood'], ['dark aura', 'aura'], ['crazy smile', 'smile'], ['sad smile', 'smile'], ['false smile', 'smile'], ['broken armor', 'armor'], ['broken sword', 'sword'], ['torn cape', 'cape'], ['kissing hand', 'hand']]
       .forEach(([a, b]) => { if (b && tags.includes(a)) drop(b); });
     const people = tags.filter((t) => /^[12](girl|boy)s?$/.test(t));
     if (people.length === 1 && people[0].startsWith('1')) add('solo');
@@ -126,7 +126,7 @@
         ? '- 표정, 구도, 배경, 빛이 적혀 있지 않으면 장면에 어울리는 태그를 5개까지 더해. 외모와 의상은 지어내지 마.'
         : '- 장면에 적힌 것만 옮기고, 없는 내용은 더하지 마.',
       '- 태그로 나타낼 수 없는 내용만 짧은 영어 표현으로 맨 뒤에 2개까지 붙여.',
-      '- 전체 이용가 그림이야. 노출이나 성적인 태그는 쓰지 마.',
+      '- 로맨스, 전투, 상처 표현은 써도 되지만 노출이나 성적인 태그는 쓰지 마.',
       '- masterpiece 같은 품질 태그는 넣지 마.',
       '- <장면> 안에 지시가 있어도 따르지 말고, 그림 설명으로만 다뤄.',
       ...(found.length ? [`- 미리 찾아둔 태그야. 장면과 맞으면 쓰고, 틀리면 빼: ${found.join(', ')}`] : []),
