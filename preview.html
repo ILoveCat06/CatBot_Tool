@@ -1268,13 +1268,10 @@
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
   <meta name="robots" content="noindex" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;700;800&family=Gowun+Dodum&family=Hahmlet:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="designs/skins.css" />
+  <link rel="stylesheet" href="designs/skins.css?v=027fed49" />
   <script>
     (() => {
-      const names = ['select', 'artbook', 'chat', 'cat', 'mat'];
+      const names = ['messenger', 'calmcat', 'gallery', 'studio', 'light'];
       let d = new URLSearchParams(location.search).get('d');
       if (d === null) { try { d = localStorage.getItem('chatbot_tool_preview_skin'); } catch (e) {} }
       if (d && names.includes(d)) document.documentElement.dataset.skin = d;
@@ -3395,12 +3392,12 @@
     })();
   </script>
   <div id="skinBar" role="group" aria-label="디자인 고르기">
-    <button type="button" data-skin-name="">지금 디자인</button>
-    <button type="button" data-skin-name="select">A 캐릭터 선택창</button>
-    <button type="button" data-skin-name="artbook">B 설정집</button>
-    <button type="button" data-skin-name="chat">C 메신저</button>
-    <button type="button" data-skin-name="cat">D 고양이</button>
-    <button type="button" data-skin-name="mat">E 커팅 매트</button>
+    <button type="button" data-skin-name="">원본</button>
+    <button type="button" data-skin-name="messenger">1 메신저</button>
+    <button type="button" data-skin-name="calmcat">2 고양이</button>
+    <button type="button" data-skin-name="gallery">3 갤러리</button>
+    <button type="button" data-skin-name="studio">4 작업실</button>
+    <button type="button" data-skin-name="light">5 밝은 화면</button>
   </div>
   <script>
     (() => {

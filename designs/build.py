@@ -1,10 +1,11 @@
 """index.html로 디자인 비교 페이지(preview.html)를 만듭니다. index.html은 바꾸지 않습니다."""
+from hashlib import md5
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 s = (root / 'index.html').read_text(encoding='utf-8')
-SKINS = [('', '지금 디자인'), ('select', 'A 캐릭터 선택창'), ('artbook', 'B 설정집'),
-         ('chat', 'C 메신저'), ('cat', 'D 고양이'), ('mat', 'E 커팅 매트')]
-fonts = 'https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;700;800&family=Gowun+Dodum&family=Hahmlet:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap'
+SKINS = [('', '원본'), ('messenger', '1 메신저'), ('calmcat', '2 고양이'),
+         ('gallery', '3 갤러리'), ('studio', '4 작업실'), ('light', '5 밝은 화면')]
+ver = md5((root / 'designs/skins.css').read_bytes()).hexdigest()[:8]  # 바뀐 디자인이 바로 보이도록
 early = """<script>
     (() => {
       const names = %s;
@@ -14,10 +15,7 @@ early = """<script>
     })();
   </script>""" % [k for k, _ in SKINS if k]
 head = f'''  <meta name="robots" content="noindex" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="{fonts}" />
-  <link rel="stylesheet" href="designs/skins.css" />
+  <link rel="stylesheet" href="designs/skins.css?v={ver}" />
   {early}
 </head>'''
 buttons = '\n'.join(f'    <button type="button" data-skin-name="{k}">{n}</button>' for k, n in SKINS)
