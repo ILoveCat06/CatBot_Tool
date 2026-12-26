@@ -1268,13 +1268,16 @@
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
   <meta name="robots" content="noindex" />
-  <link rel="stylesheet" href="designs/skins.css?v=027fed49" />
+  <link rel="stylesheet" href="designs/skins.css?v=8e17cbd6" />
   <script>
     (() => {
-      const names = ['messenger', 'calmcat', 'gallery', 'studio', 'light'];
+      const names = ['studio', 'gallery-a', 'gallery-b', 'gallery-c'];
       let d = new URLSearchParams(location.search).get('d');
       if (d === null) { try { d = localStorage.getItem('chatbot_tool_preview_skin'); } catch (e) {} }
       if (d && names.includes(d)) document.documentElement.dataset.skin = d;
+      let m = 'dark';
+      try { m = localStorage.getItem('chatbot_tool_mode') || 'dark'; } catch (e) {}
+      document.documentElement.dataset.mode = m === 'light' ? 'light' : 'dark';
     })();
   </script>
 </head>
@@ -1286,7 +1289,7 @@
         <div class="app-logo">✦</div>
         <h1 class="app-title">챗봇 에셋 & 프롬프트 도구</h1>
       </div>
-      <button type="button" id="btnResetAll" class="btn-reset-all">초기화</button>
+      <div class="header-actions"><button type="button" id="btnMode">밝게</button><button type="button" id="btnResetAll" class="btn-reset-all">초기화</button></div>
     </header>
 
     <!-- Main Navigation Tabs -->
@@ -2591,7 +2594,7 @@
             ${suspectTag(item)}
           </div>
           <div class="card-footer">
-            <div class="card-title">${escapeHtml(state.primaryVar)}: ${escapeHtml(item.val)}</div>
+            <div class="card-title"><span class="label-key">${escapeHtml(state.primaryVar)}: </span>${escapeHtml(item.val)}</div>
             <div class="card-sub">${escapeHtml(subText)}</div>
           </div>
         `;
@@ -2609,11 +2612,24 @@
             ${suspectTag(item)}
           </div>
           <div class="card-footer">
-            <div class="card-title">${escapeHtml(state.secondaryVar)}: ${escapeHtml(item.val)}</div>
+            <div class="card-title"><span class="label-key">${escapeHtml(state.secondaryVar)}: </span>${escapeHtml(item.val)}</div>
             <div class="card-sub">탭하여 상세 이미지 보기 ›</div>
           </div>
         `;
         return card;
+      }
+
+      function finalTitle(item, label) {
+        const entries = Object.entries(item.vars || {});
+        if (!entries.length) return escapeHtml(label);
+        const isFixed = (k) => (state.viewType === 'detail1' || state.viewType === 'stage3') && k === state.primaryVar
+          || state.viewType === 'stage3' && k === state.secondaryVar;
+        // 이미 제목에 나온 값을 앞으로 모아, 숨겨도 구분점이 남지 않게 함
+        const sorted = [...entries.filter(([k]) => isFixed(k)), ...entries.filter(([k]) => !isFixed(k))];
+        return sorted.map(([k, v], i) => {
+          const sep = i < sorted.length - 1 ? ' · ' : '';
+          return `<span class="${isFixed(k) ? 'label-fixed' : ''}">${escapeHtml(k)}:${escapeHtml(v)}${sep}</span>`;
+        }).join('');
       }
 
       function createFinalImageCard(item) {
@@ -2628,7 +2644,7 @@
             ${suspectTag(item)}
           </div>
           <div class="card-footer">
-            <div class="card-title">${escapeHtml(label)}</div>
+            <div class="card-title">${finalTitle(item, label)}</div>
             ${item.width ? `<div class="card-sub">${item.width} × ${item.height}</div>` : ''}
           </div>
         `;
@@ -3393,11 +3409,10 @@
   </script>
   <div id="skinBar" role="group" aria-label="디자인 고르기">
     <button type="button" data-skin-name="">원본</button>
-    <button type="button" data-skin-name="messenger">1 메신저</button>
-    <button type="button" data-skin-name="calmcat">2 고양이</button>
-    <button type="button" data-skin-name="gallery">3 갤러리</button>
-    <button type="button" data-skin-name="studio">4 작업실</button>
-    <button type="button" data-skin-name="light">5 밝은 화면</button>
+    <button type="button" data-skin-name="studio">작업실</button>
+    <button type="button" data-skin-name="gallery-a">갤러리 A</button>
+    <button type="button" data-skin-name="gallery-b">갤러리 B</button>
+    <button type="button" data-skin-name="gallery-c">갤러리 C</button>
   </div>
   <script>
     (() => {
@@ -3420,6 +3435,15 @@
         mark();
       });
       mark();
+
+      const modeBtn = document.getElementById('btnMode');
+      const markMode = () => { modeBtn.textContent = root.dataset.mode === 'light' ? '어둡게' : '밝게'; };
+      modeBtn.addEventListener('click', () => {
+        root.dataset.mode = root.dataset.mode === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('chatbot_tool_mode', root.dataset.mode); } catch (err) {}
+        markMode();
+      });
+      markMode();
     })();
   </script>
 </body>
