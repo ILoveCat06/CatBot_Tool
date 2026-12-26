@@ -1268,7 +1268,7 @@
     .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
-  <link rel="stylesheet" href="style.css?v=865ae7d8" />
+  <link rel="stylesheet" href="style.css?v=62693e65" />
   <script>
     (() => {
       let m = 'dark';
@@ -1285,7 +1285,7 @@
         <div class="app-logo"><svg viewBox="0 0 42 40" aria-hidden="true"><path class="yarn-tail" d="M19 36.500H31c5 0 7-3.500 5.500-7"/><g transform="translate(19 22.500) scale(1.12)"><path class="yarn-ear" d="M-11.500-5L-10.800-15.200Q-10.600-16.600-9.400-15.900L-1.500-11.500zM11.500-5L10.800-15.200Q10.600-16.600 9.400-15.900L1.500-11.500z"/><circle class="yarn-ball" r="13"/><g class="yarn-strand"><path d="M-10.500-5.500C-5-9.500 3-9.500 9.500-6.500M-12 0C-6-5 4-5.500 11.800-2.500"/><path d="M-7.500 9C-6 3 0-1.500 6.500-1.800M-2 11.800C-1 6.500 3.500 2.500 10 2"/></g></g></svg></div>
         <h1 class="app-title">털실공방<small>챗봇 제작 도구 모음</small></h1>
       </div>
-      <div class="header-actions"><button type="button" id="btnMode">밝게</button><button type="button" id="btnResetAll" class="btn-reset-all">초기화</button></div>
+      <div class="header-actions"><button type="button" id="btnGuide">사용법</button><button type="button" id="btnMode">밝게</button><button type="button" id="btnResetAll" class="btn-reset-all">초기화</button></div>
     </header>
 
     <!-- Main Navigation Tabs -->
@@ -1293,6 +1293,12 @@
       <button type="button" class="nav-tab-btn active" data-tab="viewer">이미지 미리보기</button>
       <button type="button" class="nav-tab-btn" data-tab="prompt">프롬프트 압축</button>
     </nav>
+
+    <div class="guide-hint hidden" id="guideHint">
+      <span>처음이세요?</span>
+      <button type="button" id="btnHintOpen">사용법 보기</button>
+      <button type="button" id="btnHintClose" aria-label="안내 닫기">✕</button>
+    </div>
 
     <!-- TAB 1: IMAGE VIEWER -->
     <section id="tabViewer">
@@ -1685,6 +1691,118 @@
       update();
     })();
   </script>
+  <!-- 사용법 -->
+  <dialog class="guide" id="guide" aria-labelledby="guideTitle">
+    <div class="guide-head">
+      <h2 id="guideTitle">사용법</h2>
+      <button type="button" id="btnGuideClose" aria-label="사용법 닫기">✕</button>
+      <div class="seg-group" role="group" aria-label="도구 고르기">
+        <button type="button" class="seg-btn" data-guide="viewer">이미지 미리보기</button>
+        <button type="button" class="seg-btn" data-guide="prompt">프롬프트 압축</button>
+      </div>
+    </div>
+    <div class="guide-body">
+      <div data-guide-page="viewer">
+        <p class="guide-intro">주소가 규칙적인 이미지를 한꺼번에 불러와서 잘 올라갔는지 확인하는 도구예요.</p>
+        <ol class="guide-steps">
+          <li><strong>이미지 주소 하나를 붙여넣어요</strong><span>예: <code>https://example.com/mina/01.webp</code></span></li>
+          <li><strong>바뀌는 부분을 변수로 바꿔요</strong><span>주소 아래 <b>URL 조각 빠른 치환</b>에서 <code>mina</code>와 <code>01</code>을 차례로 누르면 이렇게 돼요.</span><span><code>https://example.com/{캐릭터}/{상황}.webp</code></span></li>
+          <li><strong>변수에 넣을 값을 적어요</strong><span>{캐릭터}에는 <code>mina, juno</code>, {상황}에는 <code>01..20</code>처럼 적어요.</span></li>
+          <li><strong>미리보기 시작을 눌러요</strong><span>실제로 있는 이미지만 나와요. 묶음을 누르면 안쪽 이미지가, 이미지를 누르면 큰 화면이 열려요.</span></li>
+        </ol>
+        <h3 class="guide-sub">자주 묻는 것</h3>
+        <div class="guide-faq">
+          <details>
+            <summary>값은 어떻게 적나요?</summary>
+            <ul>
+            <li><code>mina, juno</code> : 적은 것만 (쉼표나 띄어쓰기로 구분)</li>
+            <li><code>1..20</code> : 1부터 20까지</li>
+            <li><code>01..20</code> : 01, 02처럼 자릿수를 맞춰서</li>
+            <li><code>A..Z</code> : A부터 Z까지</li>
+            </ul>
+            <p>띄어쓰기도 구분으로 보기 때문에, 이름 안에 띄어쓰기가 있으면 두 개로 나뉘어요.</p>
+          </details>
+          <details>
+            <summary>1단계 묶음과 2단계 묶음은 뭐가 다른가요?</summary>
+            <p>1단계는 캐릭터 → 이미지처럼 한 번, 2단계는 캐릭터 → 의상 → 이미지처럼 두 번 나눠 보여줘요. 1단계는 변수가 2개, 2단계는 3개 이상일 때 쓸 수 있어요. 나누지 않고 보려면 전체 보기를 골라요.</p>
+          </details>
+          <details>
+            <summary>이미지가 안 나와요</summary>
+            <p>이미지 하나의 주소를 브라우저에서 직접 열어보세요. 열리지 않으면 주소가 틀렸거나 아직 올라가지 않은 거예요. 열리는데도 안 나오면 대소문자, 확장자, 숫자 자릿수(<code>1</code>과 <code>01</code>)가 맞는지 확인해요.</p>
+          </details>
+          <details>
+            <summary>'조합 일부만 확인'이라고 나와요</summary>
+            <p>조합이 아주 많으면 묶음마다 일부만 확인해요. 빠진 묶음이 있는 것 같으면 전체 보기를 골라 모두 확인할 수 있어요.</p>
+          </details>
+          <details>
+            <summary>연속 404 스킵은 언제 쓰나요?</summary>
+            <p>없는 이미지가 정한 횟수만큼 이어지면 스캔을 멈춰서 시간을 아껴줘요. 중간에 빈 번호가 있으면 뒤쪽 이미지를 놓칠 수 있으니, 빠짐없이 보려면 꺼두세요.</p>
+          </details>
+          <details>
+            <summary>공유 링크에는 무엇이 담기나요?</summary>
+            <p>이미지 주소와 변수 값이 담겨요. 링크를 받은 사람은 같은 설정으로 바로 볼 수 있어요. 프롬프트 탭의 글은 담기지 않아요.</p>
+          </details>
+          <details>
+            <summary>초기화를 누르면 다 지워지나요?</summary>
+            <p>보고 있는 탭의 내용만 지워져요. 다른 탭에 적어둔 것은 그대로 남아요.</p>
+          </details>
+          <details>
+            <summary>입력한 내용은 어디에 저장되나요?</summary>
+            <p>지금 쓰는 브라우저에만 저장돼요. 이 사이트의 서버로 보내지 않아서 다른 사람은 볼 수 없어요. 여럿이 쓰는 기기라면 다 쓴 뒤 탭마다 초기화를 눌러주세요.</p>
+          </details>
+        </div>
+      </div>
+      <div data-guide-page="prompt">
+        <p class="guide-intro">긴 프롬프트를 줄여 달라고 AI에게 부탁할 지시문을 만들고, 받은 답을 확인하는 도구예요.</p>
+        <ol class="guide-steps">
+          <li><strong>원본을 넣어요</strong><span>줄이고 싶은 프롬프트를 1번 칸에 붙여넣어요.</span></li>
+          <li><strong>조건을 고르고 지시문을 복사해요</strong><span>목표 글자 수와 꼭 남길 것을 고른 뒤 <b>지시문 복사</b>를 눌러요. 원본도 함께 복사돼요.</span></li>
+          <li><strong>평소 쓰는 AI 채팅에 붙여넣어요</strong><span>ChatGPT, Claude, Gemini처럼 대화하는 AI면 돼요.</span></li>
+          <li><strong>받은 답을 3번 칸에 넣어요</strong><span>줄어든 글자 수와 빠진 내용을 알려줘요. 고칠 점이 있으면 <b>수정 요청 복사</b>를 눌러 같은 대화에 붙여넣어요.</span></li>
+        </ol>
+        <h3 class="guide-sub">자주 묻는 것</h3>
+        <div class="guide-faq">
+          <details>
+            <summary>사이트가 바로 압축해 주지는 않나요?</summary>
+            <p>네, 압축은 각자 쓰는 AI가 해요. 이 사이트는 지시문을 만들고 답을 확인하는 일을 맡아서 무료로 쓸 수 있어요.</p>
+          </details>
+          <details>
+            <summary>결과 모양과 압축 정도는 어떻게 고르나요?</summary>
+            <ul>
+            <li><b>항목으로 정리</b>: 주제별로 묶고 →, + 같은 기호를 써요. 많이 줄이고 싶을 때 좋아요.</li>
+            <li><b>원본 모양 유지</b>: 제목과 순서는 그대로 두고 글만 줄여요.</li>
+            <li><b>압축 정도</b>: 먼저 보통으로 해보고, 더 줄여야 하면 강하게로 바꿔요.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>목표 글자 수에 딱 맞지 않아요</summary>
+            <p>AI는 글자 수를 정확히 세지 못해요. 목표를 넘으면 수정 요청 복사로 한 번 더 부탁해 보세요.</p>
+          </details>
+          <details>
+            <summary>확인 결과만 믿어도 되나요?</summary>
+            <p>글자 수, 그대로 남길 말, 변수 표기, 숫자, 따옴표 대사를 확인해요. 말투나 금지 사항의 뜻이 바뀌었는지는 알 수 없으니 직접 읽어봐야 해요.</p>
+          </details>
+          <details>
+            <summary>AI 없이 간단 정리는 뭔가요?</summary>
+            <p>빈 줄이나 주석처럼 뜻에 영향이 적은 것만 지워요. AI에게 맡기기 전에 가볍게 정리할 때 써요.</p>
+          </details>
+          <details>
+            <summary>추정 토큰 수는 정확한가요?</summary>
+            <p>글자 수로 계산한 어림값이에요. 실제 토큰 수는 AI마다 달라요.</p>
+          </details>
+          <details>
+            <summary>초기화를 누르면 다 지워지나요?</summary>
+            <p>보고 있는 탭의 내용만 지워져요. 다른 탭에 적어둔 것은 그대로 남아요.</p>
+          </details>
+          <details>
+            <summary>입력한 내용은 어디에 저장되나요?</summary>
+            <p>지금 쓰는 브라우저에만 저장돼요. 이 사이트의 서버로 보내지 않아서 다른 사람은 볼 수 없어요. 여럿이 쓰는 기기라면 다 쓴 뒤 탭마다 초기화를 눌러주세요.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
@@ -2065,16 +2183,22 @@
         if (tokens.length === 0) {
           els.quickReplaceWrap.classList.add('hidden');
           els.segmentChips.innerHTML = '';
+          els.segmentChips.dataset.html = '';
           return;
         }
         els.quickReplaceWrap.classList.remove('hidden');
         els.nextVarBadge.textContent = `다음: {${getNextPriorityVarName()}}`;
-        els.segmentChips.innerHTML = tokens.map((tok) => {
+        const html = tokens.map((tok) => {
           if (tok.isVar) {
             return `<span class="seg-badge-var">${escapeHtml(tok.text)}</span>`;
           }
           return `<button type="button" class="seg-chip" data-seg-start="${tok.start}" data-seg-end="${tok.end}">${escapeHtml(tok.text)}</button>`;
         }).join('');
+        // 내용이 같으면 다시 그리지 않음 (누르는 도중 버튼이 바뀌면 누른 게 무시됨)
+        if (html !== els.segmentChips.dataset.html) {
+          els.segmentChips.dataset.html = html;
+          els.segmentChips.innerHTML = html;
+        }
       }
 
       // --- Variable Sync & Rendering ---
@@ -3554,5 +3678,6 @@
     })();
   </script>
   <script src="prompt.js?v=21746051"></script>
+  <script src="guide.js?v=7ca93919"></script>
 </body>
 </html>

@@ -361,3 +361,56 @@
     .prompt-col { display: block; flex: 1; min-width: 0; }
   }
 }
+
+/* ---------- 사용법 창 ---------- */
+:root[data-site][data-mode] {
+  #btnGuide { min-height: 38px; padding: 0 8px; font-size: 13.5px; font-weight: 600; color: var(--text-sub); border-radius: 8px; }
+  .guide-hint { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 4px 4px 4px 16px; border-radius: 12px; background: var(--raise); font-size: 14px; color: var(--text-sub); }
+  #btnHintOpen { min-height: 40px; padding: 0 6px; font-size: 14px; font-weight: 700; color: var(--point); }
+  #btnHintClose { width: 40px; min-height: 40px; margin-left: auto; color: var(--text-sub); }
+
+  .guide {
+    position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 88dvh; margin: 0; padding: 0; border: 0;
+    border-radius: 20px 20px 0 0; background: var(--raise); color: var(--text-main); overflow: hidden;
+  }
+  .guide[open] { display: flex; flex-direction: column; animation: guide-up .22s ease-out; }
+  .guide::backdrop { background: rgba(8, 11, 13, .6); }
+  &:has(.guide[open]) { overflow: hidden; }
+  .guide-head { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 14px 16px 12px 20px; border-bottom: 1px solid var(--border); }
+  .guide-head h2 { margin: 0; font-size: 18px; }
+  .guide-head .seg-group { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; margin-right: 4px; }
+  .guide-head .seg-btn { min-height: 40px; }
+  #btnGuideClose { width: 42px; height: 42px; font-size: 16px; color: var(--text-sub); border-radius: 50%; }
+  .guide-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 32px; word-break: keep-all; overflow-wrap: anywhere; }
+  .guide-intro { margin: 0 0 18px; font-size: 15px; color: var(--text-sub); }
+  .guide-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .guide-steps li { position: relative; counter-increment: step; padding: 0 0 20px 40px; }
+  .guide-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--tint); color: var(--point); font-size: 13.5px; font-weight: 700; }
+  .guide-steps li:not(:last-child)::after { content: ""; position: absolute; left: 12.5px; top: 31px; bottom: 5px; width: 1px; background: var(--border); }
+  .guide-steps strong { display: block; font-size: 15.5px; line-height: 26px; }
+  .guide-steps span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--text-sub); }
+  .guide b { color: var(--text-main); }
+  .guide code { padding: 2px 6px; border-radius: 6px; background: var(--bg-main); color: var(--text-main); font: 500 13.5px/1.6 ui-monospace, Consolas, "Noto Sans KR", monospace; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .guide-sub { margin: 12px 0 4px; font-size: 15.5px; }
+  .guide-faq details { border-bottom: 1px solid var(--border); }
+  .guide-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 8px 0; font-size: 14.5px; font-weight: 600; cursor: pointer; list-style: none; }
+  .guide-faq summary::-webkit-details-marker { display: none; }
+  .guide-faq summary::after { content: "+"; flex: none; font-size: 20px; font-weight: 400; color: var(--text-sub); }
+  .guide-faq details[open] summary::after { content: "−"; }
+  .guide-faq :is(p, ul) { margin: 0 0 14px; font-size: 14.5px; color: var(--text-sub); }
+  .guide-faq ul { padding-left: 18px; }
+  .guide-faq li { margin-bottom: 6px; }
+
+  @media (min-width: 960px) {
+    .guide { inset: 0 0 0 auto; width: 440px; height: 100dvh; max-height: none; border-radius: 20px 0 0 20px; }
+    .guide[open] { animation-name: guide-side; }
+    .guide-hint { width: 340px; }
+  }
+}
+@keyframes guide-up { from { transform: translateY(40px); opacity: 0; } }
+@keyframes guide-side { from { transform: translateX(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { :root[data-site][data-mode] .guide[open] { animation: none; } }
+@media (max-width: 400px) {
+  :root[data-site][data-mode] .header-actions button { padding-inline: 5px; }
+  :root[data-site][data-mode] .app-header { gap: 6px; }
+}
