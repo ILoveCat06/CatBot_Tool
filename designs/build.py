@@ -4,7 +4,7 @@ from hashlib import md5
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 s = (root / 'designs/base.html').read_text(encoding='utf-8')
-SKINS = [('yarn', '털실공장'), ('main', '지금 사이트'), ('', '원본'), ('gallery-c', 'C 지금'), ('gallery-c1', 'C-1 카드'), ('gallery-c2', 'C-2 순서'),
+SKINS = [('yarn', '털실공방'), ('main', '지금 사이트'), ('', '원본'), ('gallery-c', 'C 지금'), ('gallery-c1', 'C-1 카드'), ('gallery-c2', 'C-2 순서'),
          ('gallery-c3', 'C-3 아래 메뉴'), ('studio', '작업실')]
 ver = md5((root / 'designs/skins.css').read_bytes() + (root / 'designs/yarn.css').read_bytes()).hexdigest()[:8]  # 바뀐 디자인이 바로 보이도록
 early = """<script>
@@ -89,10 +89,13 @@ swap('      function createFinalImageCard(item) {', '''      function finalTitle
       }
 
       function createFinalImageCard(item) {''')
-# 털실공장 로고와 로딩. 뭉치는 중심이 (0, 0)이고 반지름이 13
+# 털실공방 로고와 로딩. 뭉치는 중심이 (0, 0)이고 반지름이 13
 BALL = ('<circle class="yarn-ball" r="13"/>'
         '<g class="yarn-strand"><path d="M-10.500-5.500C-5-9.500 3-9.500 9.500-6.500M-12 0C-6-5 4-5.500 11.800-2.500"/>'
         '<path d="M-7.500 9C-6 3 0-1.500 6.500-1.800M-2 11.800C-1 6.500 3.500 2.500 10 2"/></g>')
+
+# 로고에만 붙는 귀 (굴러가는 뭉치에는 없음)
+EARS = '<path class="yarn-ear" d="M-11.500-5L-10.800-15.200Q-10.600-16.600-9.400-15.900L-1.500-11.500zM11.500-5L10.800-15.200Q10.600-16.600 9.400-15.900L1.500-11.500z"/>'
 
 def yarn(page):
     def put(old, new):
@@ -100,12 +103,12 @@ def yarn(page):
         assert page.count(old) == 1, old
         page = page.replace(old, new)
     put('<div class="app-logo">✦</div>', '<div class="app-logo"><span class="plain-only">✦</span>'
-        '<svg class="yarn-only" viewBox="0 0 46 40" aria-hidden="true">'
-        '<path class="yarn-tail" d="M16 34.500H33c7 0 10-4.500 9-9.500-.8-4-6-4-6-.5 0 2 2 2.800 3.200 1.700"/>'
-        f'<g transform="translate(16 19) scale(1.12)">{BALL}</g></svg></div>')
+        '<svg class="yarn-only" viewBox="0 0 42 40" aria-hidden="true">'
+        '<path class="yarn-tail" d="M19 36.500H31c5 0 7-3.500 5.500-7"/>'
+        f'<g transform="translate(19 22.500) scale(1.12)">{EARS}{BALL}</g></svg></div>')
     put('<h1 class="app-title">챗봇 에셋 & 프롬프트 도구</h1>', '<h1 class="app-title"><span class="plain-only">챗봇 에셋 & 프롬프트 도구</span>'
-        '<span class="yarn-only">털실공장<small>챗봇 제작 도구 모음</small></span></h1>')
-    put('<title>챗봇 에셋 & 프롬프트 도구</title>', '<title>털실공장 - 챗봇 제작 도구 모음</title>\n'
+        '<span class="yarn-only">털실공방<small>챗봇 제작 도구 모음</small></span></h1>')
+    put('<title>챗봇 에셋 & 프롬프트 도구</title>', '<title>털실공방 - 챗봇 제작 도구 모음</title>\n'
         '  <link rel="icon" href="designs/yarn-icon.svg" type="image/svg+xml" />')
     put('<div class="progress-fill" id="progressFill"></div>',
         f'<div class="progress-fill" id="progressFill"><svg class="yarn-only" viewBox="-13 -13 26 26" aria-hidden="true">{BALL}</svg></div>')
@@ -120,8 +123,8 @@ def yarn(page):
     return page
 
 (root / 'designs/yarn-icon.svg').write_text(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -15 30 30"><style>.yarn-ball{fill:#4f9d8b}.yarn-strand{fill:none;stroke:#fff;stroke-width:1.900;stroke-linecap:round}</style>'
-    + BALL + '</svg>', encoding='utf-8')
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -17.500 30 32"><style>.yarn-ball,.yarn-ear{fill:#4f9d8b}.yarn-strand{fill:none;stroke:#fff;stroke-width:1.900;stroke-linecap:round}</style>'
+    + EARS + BALL + '</svg>', encoding='utf-8')
 
 assert s.count('</head>') == 1 and s.count('</body>') == 1
 (root / 'preview.html').write_text(yarn(s).replace('</head>', head).replace('</body>', bar), encoding='utf-8')

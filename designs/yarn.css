@@ -1,13 +1,13 @@
-/* 털실공장: 로고, 진행 막대, 불러오는 화면. 색과 배치는 확정안(main)을 그대로 씁니다. */
+/* 털실공방: 로고, 진행 막대, 불러오는 화면. 색과 배치는 확정안(main)을 그대로 씁니다. */
 .yarn-only { display: none; }
 :root[data-skin="yarn"][data-mode] {
   .yarn-only { display: revert; }
   .plain-only { display: none; }
 
   /* 로고와 이름 */
-  .app-logo { width: 46px; height: 40px; background: none; border-radius: 0; color: var(--accent); }
+  .app-logo { width: 42px; height: 40px; background: none; border-radius: 0; color: var(--accent); }
   .app-logo svg { display: block; width: 100%; height: 100%; }
-  .yarn-ball { fill: var(--accent); }
+  .yarn-ball, .yarn-ear { fill: var(--accent); }
   .yarn-strand { fill: none; stroke: var(--bg-main); stroke-width: 1.7; stroke-linecap: round; }
   .yarn-tail { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .app-title { font-size: 20px; line-height: 1.2; }
