@@ -4,15 +4,15 @@ from hashlib import md5
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 s = (root / 'designs/base.html').read_text(encoding='utf-8')
-SKINS = [('main', '확정안'), ('', '원본'), ('gallery-c', 'C 지금'), ('gallery-c1', 'C-1 카드'), ('gallery-c2', 'C-2 순서'),
+SKINS = [('yarn', '털실공장'), ('main', '지금 사이트'), ('', '원본'), ('gallery-c', 'C 지금'), ('gallery-c1', 'C-1 카드'), ('gallery-c2', 'C-2 순서'),
          ('gallery-c3', 'C-3 아래 메뉴'), ('studio', '작업실')]
-ver = md5((root / 'designs/skins.css').read_bytes()).hexdigest()[:8]  # 바뀐 디자인이 바로 보이도록
+ver = md5((root / 'designs/skins.css').read_bytes() + (root / 'designs/yarn.css').read_bytes()).hexdigest()[:8]  # 바뀐 디자인이 바로 보이도록
 early = """<script>
     (() => {
       const names = %s;
       let d = new URLSearchParams(location.search).get('d');
       if (d === null) { try { d = localStorage.getItem('chatbot_tool_preview_skin'); } catch (e) {} }
-      if (d === null || (d && !names.includes(d))) d = 'main';
+      if (d === null || (d && !names.includes(d))) d = 'yarn';
       if (d && names.includes(d)) document.documentElement.dataset.skin = d;
       let m = 'dark';
       try { m = localStorage.getItem('chatbot_tool_mode') || 'dark'; } catch (e) {}
@@ -21,6 +21,7 @@ early = """<script>
   </script>""" % [k for k, _ in SKINS if k]
 head = f'''  <meta name="robots" content="noindex" />
   <link rel="stylesheet" href="designs/skins.css?v={ver}" />
+  <link rel="stylesheet" href="designs/yarn.css?v={ver}" />
   {early}
 </head>'''
 buttons = '\n'.join(f'    <button type="button" data-skin-name="{k}">{n}</button>' for k, n in SKINS)
@@ -88,8 +89,42 @@ swap('      function createFinalImageCard(item) {', '''      function finalTitle
       }
 
       function createFinalImageCard(item) {''')
+# 털실공장 로고와 로딩. 뭉치는 중심이 (0, 0)이고 반지름이 13
+BALL = ('<circle class="yarn-ball" r="13"/>'
+        '<g class="yarn-strand"><path d="M-10.500-5.500C-5-9.500 3-9.500 9.500-6.500M-12 0C-6-5 4-5.500 11.800-2.500"/>'
+        '<path d="M-7.500 9C-6 3 0-1.500 6.500-1.800M-2 11.800C-1 6.500 3.500 2.500 10 2"/></g>')
+
+def yarn(page):
+    def put(old, new):
+        nonlocal page
+        assert page.count(old) == 1, old
+        page = page.replace(old, new)
+    put('<div class="app-logo">✦</div>', '<div class="app-logo"><span class="plain-only">✦</span>'
+        '<svg class="yarn-only" viewBox="0 0 46 40" aria-hidden="true">'
+        '<path class="yarn-tail" d="M16 34.500H33c7 0 10-4.500 9-9.500-.8-4-6-4-6-.5 0 2 2 2.800 3.200 1.700"/>'
+        f'<g transform="translate(16 19) scale(1.12)">{BALL}</g></svg></div>')
+    put('<h1 class="app-title">챗봇 에셋 & 프롬프트 도구</h1>', '<h1 class="app-title"><span class="plain-only">챗봇 에셋 & 프롬프트 도구</span>'
+        '<span class="yarn-only">털실공장<small>챗봇 제작 도구 모음</small></span></h1>')
+    put('<title>챗봇 에셋 & 프롬프트 도구</title>', '<title>털실공장 - 챗봇 제작 도구 모음</title>\n'
+        '  <link rel="icon" href="designs/yarn-icon.svg" type="image/svg+xml" />')
+    put('<div class="progress-fill" id="progressFill"></div>',
+        f'<div class="progress-fill" id="progressFill"><svg class="yarn-only" viewBox="-13 -13 26 26" aria-hidden="true">{BALL}</svg></div>')
+    put('els.progressFill.style.width = `${pct}%`;', "els.progressFill.style.width = `${pct}%`;\n        els.progressFill.style.setProperty('--p', String(pct / 100));")
+    put('<div class="main-grid cols-2" id="main-grid"></div>', '<div class="main-grid cols-2" id="main-grid"></div>\n'
+        '      <div class="yarn-loader" role="status"><svg viewBox="0 0 240 50" aria-hidden="true">'
+        '<path class="yarn-tail thread" pathLength="1" d="M20 46c10-5 16 3 28 0s18-3 30 0 18 3 30 0 18-3 30 0 18 2 30 0 18-1 32 0"/>'
+        f'<g class="roll"><g transform="translate(0 47)"><g class="shrink"><g transform="translate(0 -19.500) scale(1.500)"><g class="spin">{BALL}</g></g></g></g></g>'
+        '</svg><span>이미지를 찾고 있어요</span></div>')
+    put('        await detectServerMode();', "        els.mainGrid.innerHTML = '';\n        els.tabViewer.classList.add('is-detecting');\n"
+        "        await detectServerMode();\n        els.tabViewer.classList.remove('is-detecting');")
+    return page
+
+(root / 'designs/yarn-icon.svg').write_text(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -15 30 30"><style>.yarn-ball{fill:#4f9d8b}.yarn-strand{fill:none;stroke:#fff;stroke-width:1.900;stroke-linecap:round}</style>'
+    + BALL + '</svg>', encoding='utf-8')
+
 assert s.count('</head>') == 1 and s.count('</body>') == 1
-(root / 'preview.html').write_text(s.replace('</head>', head).replace('</body>', bar), encoding='utf-8')
+(root / 'preview.html').write_text(yarn(s).replace('</head>', head).replace('</body>', bar), encoding='utf-8')
 
 # 실제 사이트: 확정안만 넣고 고르는 바는 뺌
 site_early = '''<script>

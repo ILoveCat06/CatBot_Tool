@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>챗봇 에셋 & 프롬프트 도구</title>
+  <title>털실공장 - 챗봇 제작 도구 모음</title>
+  <link rel="icon" href="designs/yarn-icon.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg-main: #090d16;
@@ -1268,13 +1269,14 @@
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
   <meta name="robots" content="noindex" />
-  <link rel="stylesheet" href="designs/skins.css?v=eb391de8" />
+  <link rel="stylesheet" href="designs/skins.css?v=dae29b48" />
+  <link rel="stylesheet" href="designs/yarn.css?v=dae29b48" />
   <script>
     (() => {
-      const names = ['main', 'gallery-c', 'gallery-c1', 'gallery-c2', 'gallery-c3', 'studio'];
+      const names = ['yarn', 'main', 'gallery-c', 'gallery-c1', 'gallery-c2', 'gallery-c3', 'studio'];
       let d = new URLSearchParams(location.search).get('d');
       if (d === null) { try { d = localStorage.getItem('chatbot_tool_preview_skin'); } catch (e) {} }
-      if (d === null || (d && !names.includes(d))) d = 'main';
+      if (d === null || (d && !names.includes(d))) d = 'yarn';
       if (d && names.includes(d)) document.documentElement.dataset.skin = d;
       let m = 'dark';
       try { m = localStorage.getItem('chatbot_tool_mode') || 'dark'; } catch (e) {}
@@ -1287,8 +1289,8 @@
     <!-- Top Header: position: relative (scrolls away naturally) -->
     <header class="app-header">
       <div class="app-title-wrap">
-        <div class="app-logo">✦</div>
-        <h1 class="app-title">챗봇 에셋 & 프롬프트 도구</h1>
+        <div class="app-logo"><span class="plain-only">✦</span><svg class="yarn-only" viewBox="0 0 46 40" aria-hidden="true"><path class="yarn-tail" d="M16 34.500H33c7 0 10-4.500 9-9.500-.8-4-6-4-6-.5 0 2 2 2.800 3.200 1.700"/><g transform="translate(16 19) scale(1.12)"><circle class="yarn-ball" r="13"/><g class="yarn-strand"><path d="M-10.500-5.500C-5-9.500 3-9.500 9.500-6.500M-12 0C-6-5 4-5.500 11.800-2.500"/><path d="M-7.500 9C-6 3 0-1.500 6.500-1.800M-2 11.800C-1 6.500 3.500 2.500 10 2"/></g></g></svg></div>
+        <h1 class="app-title"><span class="plain-only">챗봇 에셋 & 프롬프트 도구</span><span class="yarn-only">털실공장<small>챗봇 제작 도구 모음</small></span></h1>
       </div>
       <div class="header-actions"><button type="button" id="btnMode">밝게</button><button type="button" id="btnResetAll" class="btn-reset-all">초기화</button></div>
     </header>
@@ -1440,7 +1442,7 @@
               </div>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" id="progressFill"></div>
+              <div class="progress-fill" id="progressFill"><svg class="yarn-only" viewBox="-13 -13 26 26" aria-hidden="true"><circle class="yarn-ball" r="13"/><g class="yarn-strand"><path d="M-10.500-5.500C-5-9.500 3-9.500 9.500-6.500M-12 0C-6-5 4-5.500 11.800-2.500"/><path d="M-7.500 9C-6 3 0-1.500 6.500-1.800M-2 11.800C-1 6.500 3.500 2.500 10 2"/></g></svg></div>
             </div>
           </div>
         </div>
@@ -1482,6 +1484,7 @@
 
       <!-- Main Grid (z-index: 1, blank when empty) -->
       <div class="main-grid cols-2" id="main-grid"></div>
+      <div class="yarn-loader" role="status"><svg viewBox="0 0 240 50" aria-hidden="true"><path class="yarn-tail thread" pathLength="1" d="M20 46c10-5 16 3 28 0s18-3 30 0 18 3 30 0 18-3 30 0 18 2 30 0 18-1 32 0"/><g class="roll"><g transform="translate(0 47)"><g class="shrink"><g transform="translate(0 -19.500) scale(1.500)"><g class="spin"><circle class="yarn-ball" r="13"/><g class="yarn-strand"><path d="M-10.500-5.500C-5-9.500 3-9.500 9.500-6.500M-12 0C-6-5 4-5.500 11.800-2.500"/><path d="M-7.500 9C-6 3 0-1.500 6.500-1.800M-2 11.800C-1 6.500 3.500 2.500 10 2"/></g></g></g></g></g></g></svg><span>이미지를 찾고 있어요</span></div>
     </section>
 
     <!-- TAB 2: PROMPT COMPRESSION -->
@@ -2427,6 +2430,7 @@
         state.isScanning = scanning;
         const pct = totalCount > 0 ? Math.min(100, Math.round((doneCount / totalCount) * 100)) : 100;
         els.progressFill.style.width = `${pct}%`;
+        els.progressFill.style.setProperty('--p', String(pct / 100));
         els.btnStopScan.classList.toggle('hidden', !scanning);
         els.cachedBadge.classList.toggle('hidden', !isCached);
         els.scanStatusText.textContent = scanning
@@ -2728,7 +2732,10 @@
         syncGroupingControls(true);
         setEditorCollapsed(true);
 
+        els.mainGrid.innerHTML = '';
+        els.tabViewer.classList.add('is-detecting');
         await detectServerMode();
+        els.tabViewer.classList.remove('is-detecting');
 
         if (state.groupMode === 'all' || state.varNames.length < 2) {
           runAllScan(false);
@@ -3409,7 +3416,8 @@
     })();
   </script>
   <div id="skinBar" role="group" aria-label="디자인 고르기">
-    <button type="button" data-skin-name="main">확정안</button>
+    <button type="button" data-skin-name="yarn">털실공장</button>
+    <button type="button" data-skin-name="main">지금 사이트</button>
     <button type="button" data-skin-name="">원본</button>
     <button type="button" data-skin-name="gallery-c">C 지금</button>
     <button type="button" data-skin-name="gallery-c1">C-1 카드</button>
