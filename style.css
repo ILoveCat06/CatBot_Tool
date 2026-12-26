@@ -469,3 +469,43 @@
     #tabTags { flex-direction: row; align-items: flex-start; gap: 16px; }
   }
 }
+
+/* ---------- 상태창 탭 ---------- */
+:root[data-site][data-mode] {
+  .nav-tabs { grid-template-columns: repeat(4, 1fr); }
+  .nav-tab-btn[data-tab="status"]::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.500' y='4.500' width='17' height='15' rx='2.500'/%3E%3Cpath d='M7.500 9h2M12.500 9h4M7.500 12.500h9M7.500 16h5'/%3E%3C/svg%3E"); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.500' y='4.500' width='17' height='15' rx='2.500'/%3E%3Cpath d='M7.500 9h2M12.500 9h4M7.500 12.500h9M7.500 16h5'/%3E%3C/svg%3E"); }
+  .guide-head .seg-group { grid-template-columns: repeat(4, 1fr); }
+  .guide-head .seg-btn { padding-inline: 2px; }
+
+  #tabStatus { display: flex; flex-direction: column; }
+  .field-note-plain { margin: 14px 0 8px; font-size: 14px; color: var(--text-sub); }
+  .status-items { border: 1px solid var(--border); border-radius: 12px; background: var(--bg-main); overflow: hidden; }
+  .status-item.starts-line:not(:first-child) { border-top: 1px solid var(--border); }
+  .status-item summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; cursor: pointer; list-style: none; font-size: 14.5px; }
+  .status-item summary::-webkit-details-marker { display: none; }
+  .status-sym { flex: none; width: 24px; text-align: center; color: var(--text-sub); overflow: hidden; }
+  .status-item b { flex: none; font-weight: 600; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .status-val { margin-left: auto; min-width: 0; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .status-item[open] { background: var(--raise); }
+  .status-item[open] summary b { color: var(--point); }
+  .status-edit { display: grid; gap: 12px; padding: 6px 14px 16px; }
+  .status-two { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; }
+  .status-field { display: grid; gap: 5px; font-size: 13.5px; color: var(--text-sub); }
+  .status-field .plain-input { min-height: 44px; padding: 9px 12px; font-family: inherit; line-height: 1.5; resize: vertical; }
+  .status-group { margin: 14px 0 8px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
+  .status-preview { padding: 16px; border-radius: 12px; background: var(--bg-main); font-size: 15px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .status-count { margin-top: 8px; font-size: 13.5px; color: var(--text-sub); }
+  #tabStatus .panel-body > .field-label { margin-top: 20px; }
+  #statusColonWrap { margin-top: 8px; }
+  .status-prompt { min-height: 260px; font-size: 14px; }
+
+  @media (max-width: 959px) {
+    .nav-tab-btn { flex-direction: column; gap: 3px; min-height: 56px; padding: 0 2px; font-size: 13px; }
+    .nav-tab-btn::before { width: 21px; height: 21px; }
+    .guide-head .seg-btn { font-size: 13px; }
+  }
+  @media (min-width: 960px) {
+    .nav-tabs { width: 520px; }
+    #tabStatus { flex-direction: row; align-items: flex-start; gap: 16px; }
+  }
+}

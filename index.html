@@ -1268,7 +1268,7 @@
     .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
-  <link rel="stylesheet" href="style.css?v=1e94f1da" />
+  <link rel="stylesheet" href="style.css?v=df923781" />
   <script>
     (() => {
       let m = 'dark';
@@ -1293,6 +1293,7 @@
       <button type="button" class="nav-tab-btn active" data-tab="viewer">미리보기</button>
       <button type="button" class="nav-tab-btn" data-tab="prompt">글 압축</button>
       <button type="button" class="nav-tab-btn" data-tab="tags">이미지 태그</button>
+      <button type="button" class="nav-tab-btn" data-tab="status">상태창</button>
     </nav>
 
     <div class="guide-hint hidden" id="guideHint">
@@ -1675,6 +1676,71 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 4: STATUS WINDOW -->
+    <section id="tabStatus" class="hidden">
+      <div class="prompt-col">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title-group"><h2 class="panel-title">1. 항목 정하기</h2></div></div>
+          <div class="panel-body">
+          <div class="seg-group level-seg " id="statusPreset" role="group" aria-label="기본 구성">
+            <button type="button" class="seg-btn" data-v="basic">기본<small>가장 짧게</small></button>
+            <button type="button" class="seg-btn" data-v="romance">일상·로맨스<small>감정과 관계</small></button>
+            <button type="button" class="seg-btn" data-v="adventure">모험<small>체력과 장비</small></button>
+          </div>
+          <p class="field-note-plain">항목을 누르면 기호, 시작 값, 뜻을 바꿀 수 있어요.</p>
+          <div class="status-items" id="statusItems"></div>
+          <details class="preview-box">
+            <summary>항목 넣고 빼기</summary>
+            <div id="statusPicker"></div>
+            <div class="prompt-actions">
+              <button type="button" class="btn-sm-ghost" id="btnStatusCustom">직접 만들기</button>
+              <button type="button" class="btn-sm-ghost" id="btnStatusDefault">처음 구성으로</button>
+            </div>
+          </details>
+          </div>
+        </div>
+      </div>
+      <div class="prompt-col">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title-group"><h2 class="panel-title">2. 상태창 미리보기</h2></div></div>
+          <div class="panel-body">
+          <div class="status-preview" id="statusPreview" aria-label="상태창 미리보기"></div>
+          <div class="status-count" id="statusCount" role="status"></div>
+          <div class="report hidden" id="statusWarn"></div>
+          <div class="field-label">항목 표시</div>
+          <div class="seg-group level-seg shape-seg" id="statusStyle" role="group" aria-label="항목 표시">
+            <button type="button" class="seg-btn" data-v="sym">기호로 짧게<small>❤️35</small></button>
+            <button type="button" class="seg-btn" data-v="name">이름으로<small>호감도:35</small></button>
+          </div>
+          <label class="check-item" id="statusColonWrap"><input type="checkbox" id="statusColon" /><span>기호 뒤에 : 붙이기</span></label>
+          <div class="field-label">감싸는 모양</div>
+          <div class="seg-group level-seg " id="statusWrap" role="group" aria-label="감싸는 모양">
+            <button type="button" class="seg-btn" data-v="none">없음</button>
+            <button type="button" class="seg-btn" data-v="code">코드 블록</button>
+            <button type="button" class="seg-btn" data-v="quote">인용</button>
+          </div>
+          <div class="field-label">나오는 위치</div>
+          <div class="seg-group level-seg shape-seg" id="statusPlace" role="group" aria-label="나오는 위치">
+            <button type="button" class="seg-btn" data-v="end">답변 끝</button>
+            <button type="button" class="seg-btn" data-v="start">답변 처음</button>
+          </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title-group"><h2 class="panel-title">3. 챗봇에 넣을 프롬프트</h2></div></div>
+          <div class="panel-body">
+          <p class="tab-help">형식과 기호의 뜻, 값을 바꾸는 규칙이 들어 있어요. 챗봇 설정에 붙여넣으세요.</p>
+          <textarea id="statusPrompt" class="prompt-textarea status-prompt" readonly aria-label="챗봇에 넣을 프롬프트"></textarea>
+          <div class="status-count" id="statusPromptCount"></div>
+          <div class="action-row">
+            <button type="button" id="btnCopyStatusPrompt" class="btn-primary-lg">프롬프트 복사</button>
+            <button type="button" id="btnCopyStatus" class="btn-secondary-lg">상태창만 복사</button>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- Lightbox Modal -->
@@ -1780,6 +1846,7 @@
         <button type="button" class="seg-btn" data-guide="viewer">미리보기</button>
         <button type="button" class="seg-btn" data-guide="prompt">글 압축</button>
         <button type="button" class="seg-btn" data-guide="tags">이미지 태그</button>
+        <button type="button" class="seg-btn" data-guide="status">상태창</button>
       </div>
     </div>
     <div class="guide-body">
@@ -1910,6 +1977,42 @@
           <details>
             <summary>품질 태그는 꼭 넣어야 하나요?</summary>
             <p>아니에요. 그림 AI마다 권하는 품질 태그가 달라요. 쓰는 곳에서 자동으로 붙여준다면 꺼두세요.</p>
+          </details>
+          <details>
+            <summary>초기화를 누르면 다 지워지나요?</summary>
+            <p>보고 있는 탭의 내용만 지워져요. 다른 탭에 적어둔 것은 그대로 남아요.</p>
+          </details>
+          <details>
+            <summary>입력한 내용은 어디에 저장되나요?</summary>
+            <p>지금 쓰는 브라우저에만 저장돼요. 이 사이트의 서버로 보내지 않아서 다른 사람은 볼 수 없어요. 여럿이 쓰는 기기라면 다 쓴 뒤 탭마다 초기화를 눌러주세요.</p>
+          </details>
+        </div>
+      </div>
+      <div data-guide-page="status">
+        <p class="guide-intro">챗봇이 답변마다 보여주는 상태창과, 그 상태창을 지키게 하는 프롬프트를 만드는 도구예요.</p>
+        <ol class="guide-steps">
+          <li><strong>구성을 골라요</strong><span>기본, 일상·로맨스, 모험 중 가까운 것을 고르고, <b>항목 넣고 빼기</b>에서 필요한 것만 남겨요.</span></li>
+          <li><strong>시작 값과 뜻을 적어요</strong><span>항목을 누르면 고칠 수 있어요. 호감도라면 범위와 한 번에 바뀌는 정도를 적어두면 좋아요.</span></li>
+          <li><strong>모양을 확인해요</strong><span>미리보기에서 글자 수와 줄바꿈을 보고, 기호나 감싸는 모양을 골라요.</span></li>
+          <li><strong>프롬프트를 복사해요</strong><span>챗봇 설정에 붙여넣으면 돼요. 기호의 뜻도 함께 들어 있어요.</span></li>
+        </ol>
+        <h3 class="guide-sub">자주 묻는 것</h3>
+        <div class="guide-faq">
+          <details>
+            <summary>기호를 쓰면 챗봇이 못 알아듣지 않나요?</summary>
+            <p>그래서 프롬프트에 기호의 뜻을 함께 넣어요. 예를 들어 ❤️는 하트 개수가 아니라 호감도라고 알려줘요. 같은 기호를 두 항목에 쓰면 경고가 나와요.</p>
+          </details>
+          <details>
+            <summary>어떤 항목을 넣어야 하나요?</summary>
+            <p>이야기에 영향을 주는 것만 넣는 게 좋아요. 상태창은 답변마다 나와서, 길수록 읽기 어렵고 본문이 짧아질 수 있어요.</p>
+          </details>
+          <details>
+            <summary>챗봇이 형식을 자꾸 바꿔요</summary>
+            <p>항목 수를 줄여보세요. 첫 상태창을 챗봇의 첫 대사 끝에도 붙여두면 형식을 더 잘 따라 해요.</p>
+          </details>
+          <details>
+            <summary>줄이 하나로 붙어서 나와요</summary>
+            <p>줄바꿈을 지키지 않는 곳이라면 감싸는 모양을 코드 블록으로 바꿔보세요.</p>
           </details>
           <details>
             <summary>초기화를 누르면 다 지워지나요?</summary>
@@ -3473,7 +3576,8 @@
           return;
         }
         if (els.tabPrompt.classList.contains('hidden')) {
-          document.dispatchEvent(new CustomEvent('tags:reset'));
+          const tab = document.querySelector('.nav-tab-btn.active').dataset.tab;
+          document.dispatchEvent(new CustomEvent(`${tab}:reset`));
           showToast('초기화되었습니다.', 'info');
           return;
         }
@@ -3488,6 +3592,7 @@
         els.tabViewer.classList.toggle('hidden', tab !== 'viewer');
         els.tabPrompt.classList.toggle('hidden', tab !== 'prompt');
         document.getElementById('tabTags').classList.toggle('hidden', tab !== 'tags');
+        document.getElementById('tabStatus').classList.toggle('hidden', tab !== 'status');
       }
       els.navTabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -3783,7 +3888,7 @@
           // 다른 앱에 다녀온 사이 새로고침돼도 보던 탭으로 돌아오기
           try {
             const tab = localStorage.getItem(STORAGE_KEYS.tab);
-            if (tab === 'prompt' || tab === 'tags') selectTab(tab);
+            if (['prompt', 'tags', 'status'].includes(tab)) selectTab(tab);
           } catch (e) {}
         }
         syncVariablesFromUrl();
@@ -3813,5 +3918,6 @@
   <script src="check.js?v=e11ca2d8"></script>
   <script src="tag-dict.js?v=b8574623"></script>
   <script src="tags.js?v=b1710a6c"></script>
+  <script src="status.js?v=3a8928bb"></script>
 </body>
 </html>
