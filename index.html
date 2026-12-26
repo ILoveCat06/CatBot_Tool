@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-skin="main" data-mode="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -1267,6 +1267,14 @@
     .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
+  <link rel="stylesheet" href="designs/skins.css?v=eb391de8" />
+  <script>
+    (() => {
+      let m = 'dark';
+      try { m = localStorage.getItem('chatbot_tool_mode') || 'dark'; } catch (e) {}
+      document.documentElement.dataset.mode = m === 'light' ? 'light' : 'dark';
+    })();
+  </script>
 </head>
 <body>
   <div class="app-shell">
@@ -1276,7 +1284,7 @@
         <div class="app-logo">✦</div>
         <h1 class="app-title">챗봇 에셋 & 프롬프트 도구</h1>
       </div>
-      <button type="button" id="btnResetAll" class="btn-reset-all">초기화</button>
+      <div class="header-actions"><button type="button" id="btnMode">밝게</button><button type="button" id="btnResetAll" class="btn-reset-all">초기화</button></div>
     </header>
 
     <!-- Main Navigation Tabs -->
@@ -2581,7 +2589,7 @@
             ${suspectTag(item)}
           </div>
           <div class="card-footer">
-            <div class="card-title">${escapeHtml(state.primaryVar)}: ${escapeHtml(item.val)}</div>
+            <div class="card-title"><span class="label-key">${escapeHtml(state.primaryVar)}: </span>${escapeHtml(item.val)}</div>
             <div class="card-sub">${escapeHtml(subText)}</div>
           </div>
         `;
@@ -2599,11 +2607,24 @@
             ${suspectTag(item)}
           </div>
           <div class="card-footer">
-            <div class="card-title">${escapeHtml(state.secondaryVar)}: ${escapeHtml(item.val)}</div>
+            <div class="card-title"><span class="label-key">${escapeHtml(state.secondaryVar)}: </span>${escapeHtml(item.val)}</div>
             <div class="card-sub">탭하여 상세 이미지 보기 ›</div>
           </div>
         `;
         return card;
+      }
+
+      function finalTitle(item, label) {
+        const entries = Object.entries(item.vars || {});
+        if (!entries.length) return escapeHtml(label);
+        const isFixed = (k) => (state.viewType === 'detail1' || state.viewType === 'stage3') && k === state.primaryVar
+          || state.viewType === 'stage3' && k === state.secondaryVar;
+        // 이미 제목에 나온 값을 앞으로 모아, 숨겨도 구분점이 남지 않게 함
+        const sorted = [...entries.filter(([k]) => isFixed(k)), ...entries.filter(([k]) => !isFixed(k))];
+        return sorted.map(([k, v], i) => {
+          const sep = i < sorted.length - 1 ? ' · ' : '';
+          return `<span class="${isFixed(k) ? 'label-fixed' : ''}">${escapeHtml(k)}:${escapeHtml(v)}${sep}</span>`;
+        }).join('');
       }
 
       function createFinalImageCard(item) {
@@ -2618,7 +2639,7 @@
             ${suspectTag(item)}
           </div>
           <div class="card-footer">
-            <div class="card-title">${escapeHtml(label)}</div>
+            <div class="card-title">${finalTitle(item, label)}</div>
             ${item.width ? `<div class="card-sub">${item.width} × ${item.height}</div>` : ''}
           </div>
         `;
@@ -3379,6 +3400,19 @@
       }
 
       init();
+    })();
+  </script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const modeBtn = document.getElementById('btnMode');
+      const markMode = () => { modeBtn.textContent = root.dataset.mode === 'light' ? '어둡게' : '밝게'; };
+      modeBtn.addEventListener('click', () => {
+        root.dataset.mode = root.dataset.mode === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('chatbot_tool_mode', root.dataset.mode); } catch (e) {}
+        markMode();
+      });
+      markMode();
     })();
   </script>
 </body>

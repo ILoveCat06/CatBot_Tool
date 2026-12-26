@@ -118,7 +118,7 @@
 }
 
 /* ---------- 갤러리 공통 ---------- */
-:root[data-skin^="gallery-"] {
+:root:is([data-skin^="gallery-"], [data-skin="main"]) {
   --bg-main: #222327; --bg-card: #222327; --bg-card-2: #33353a; --bg-input: #2b2d31;
   --border: #3d3f45; --text-main: #eeeff1; --text-sub: #b6b8be; --text-muted: #94969d;
   --accent: #eeeff1; --on-accent: #222327; --point: #a9c5e8; --seg-on: #484b53;
@@ -180,7 +180,7 @@
 }
 
 /* 이미지 영역(C로 확정): 이름을 이미지 안에 얹어 한 화면에 더 많이 */
-:root[data-skin^="gallery-c"] {
+:root:is([data-skin^="gallery-c"], [data-skin="main"]) {
   .main-grid { gap: 3px; margin: 3px -12px 0; }
   .asset-card, .group-card { position: relative; }
   .main-grid:not(.cols-1) .card-footer { position: absolute; inset: auto 0 0; padding: 40px 10px 10px; background: linear-gradient(transparent, #000000b8); }
@@ -189,7 +189,7 @@
 }
 
 /* ---------- C 바탕의 입력란·이동 메뉴 시안 1·2·3 공통 ---------- */
-:root[data-skin^="gallery-c"]:not([data-skin="gallery-c"]) {
+:root:is([data-skin^="gallery-c"]:not([data-skin="gallery-c"]), [data-skin="main"]) {
   --i-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='M4 17l5-4 3.500 3 3.500-3.500 4.500 4'/%3E%3C/svg%3E");
   --i-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6h14M5 10.500h14M5 15h8'/%3E%3Cpath d='M15.500 18.500l2.500-2.500 2.500 2.500'/%3E%3C/svg%3E");
   --i-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1'/%3E%3Cpath d='M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1'/%3E%3C/svg%3E");
@@ -223,7 +223,7 @@
 }
 
 /* C-1. 카드: 입력을 한 상자씩 묶고, 메뉴는 아이콘이 있는 전환 버튼 */
-:root[data-skin="gallery-c1"][data-mode] {
+:root:is([data-skin="gallery-c1"], [data-skin="main"])[data-mode] {
   --raise: #2a2c30;
   .nav-tabs { display: grid; gap: 4px; margin: 10px 0 12px; padding: 4px; border: 0; border-radius: 12px; background: var(--raise); }
   .nav-tab-btn { padding: 0 8px; min-height: 44px; border-radius: 9px; }
@@ -305,6 +305,28 @@
   }
 }
 
+/* ---------- 확정안: 작업실 바탕 + C-1 입력란·메뉴 + C 이미지 ---------- */
+:root[data-skin="main"][data-mode] {
+  --bg-main: #1c2227; --bg-card: #1c2227; --raise: #262e34; --bg-card-2: #333d45; --bg-input: #1c2227;
+  --border: #3b464f; --text-main: #e9eef1; --text-sub: #a9b5bd; --text-muted: #87949d;
+  --accent: #86c5b5; --on-accent: #10261f; --point: #86c5b5; --seg-on: #3d4851;
+
+  .app-logo { display: flex; border-radius: 8px; }
+  .app-header { padding-top: 14px; }
+  .app-title { font-size: 17px; }
+  .seg-btn.active { background: var(--accent); color: var(--on-accent); }
+  .sibling-circle.active { background: var(--accent); color: var(--on-accent); }
+  .check-item input[type="checkbox"] { accent-color: var(--accent); }
+  @media (min-width: 960px) { #tabViewer > .main-grid { margin-top: 0; } }
+}
+:root[data-skin="main"][data-mode="light"] {
+  --bg-main: #eef2f3; --bg-card: #eef2f3; --raise: #fff; --bg-card-2: #e1e8ea; --bg-input: #f4f7f8;
+  --border: #d3dbde; --text-main: #1a2327; --text-sub: #51606a; --text-muted: #687780;
+  --accent: #1c6f5e; --on-accent: #fff; --point: #1c6f5e; --seg-on: #fff;
+
+  .nav-tabs { background: #dde4e6; }
+}
+
 /* ---------- 공통: 이름을 짧게, 밝게/어둡게 ---------- */
 :root[data-skin] .group-card .label-key { display: none; }
 :root[data-skin] .label-fixed { display: none; }
@@ -326,6 +348,6 @@
 #skinBar::-webkit-scrollbar { display: none; }
 #skinBar button { flex: none; min-height: 42px; padding: 0 14px; border-radius: 8px; color: #fff; background: #2c2c2e; font-size: 14px; font-weight: 600; }
 #skinBar button[aria-pressed="true"] { background: #fff; color: #000; }
-:root { --switcher: 58px; }
-.app-shell { padding-bottom: calc(48px + var(--switcher)); }
-.toast-container { bottom: calc(20px + var(--switcher)); }
+:root:has(#skinBar) { --switcher: 58px; }
+.app-shell { padding-bottom: calc(48px + var(--switcher, 0px)); }
+.toast-container { bottom: calc(20px + var(--switcher, 0px)); }

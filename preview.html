@@ -1268,13 +1268,13 @@
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
   <meta name="robots" content="noindex" />
-  <link rel="stylesheet" href="designs/skins.css?v=db9437e5" />
+  <link rel="stylesheet" href="designs/skins.css?v=eb391de8" />
   <script>
     (() => {
-      const names = ['gallery-c', 'gallery-c1', 'gallery-c2', 'gallery-c3', 'studio'];
+      const names = ['main', 'gallery-c', 'gallery-c1', 'gallery-c2', 'gallery-c3', 'studio'];
       let d = new URLSearchParams(location.search).get('d');
       if (d === null) { try { d = localStorage.getItem('chatbot_tool_preview_skin'); } catch (e) {} }
-      if (d === null || (d && !names.includes(d))) d = 'gallery-c';
+      if (d === null || (d && !names.includes(d))) d = 'main';
       if (d && names.includes(d)) document.documentElement.dataset.skin = d;
       let m = 'dark';
       try { m = localStorage.getItem('chatbot_tool_mode') || 'dark'; } catch (e) {}
@@ -3409,6 +3409,7 @@
     })();
   </script>
   <div id="skinBar" role="group" aria-label="디자인 고르기">
+    <button type="button" data-skin-name="main">확정안</button>
     <button type="button" data-skin-name="">원본</button>
     <button type="button" data-skin-name="gallery-c">C 지금</button>
     <button type="button" data-skin-name="gallery-c1">C-1 카드</button>

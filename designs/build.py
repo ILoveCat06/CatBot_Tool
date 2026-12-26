@@ -1,9 +1,10 @@
-"""index.html로 디자인 비교 페이지(preview.html)를 만듭니다. index.html은 바꾸지 않습니다."""
+"""designs/base.html에 디자인을 입혀 index.html(실제 사이트)과 preview.html(비교용)을 만듭니다.
+기능은 base.html, 겉모습은 skins.css에서 고칩니다. original.html은 디자인 교체 전 원본이며 건드리지 않습니다."""
 from hashlib import md5
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
-s = (root / 'index.html').read_text(encoding='utf-8')
-SKINS = [('', '원본'), ('gallery-c', 'C 지금'), ('gallery-c1', 'C-1 카드'), ('gallery-c2', 'C-2 순서'),
+s = (root / 'designs/base.html').read_text(encoding='utf-8')
+SKINS = [('main', '확정안'), ('', '원본'), ('gallery-c', 'C 지금'), ('gallery-c1', 'C-1 카드'), ('gallery-c2', 'C-2 순서'),
          ('gallery-c3', 'C-3 아래 메뉴'), ('studio', '작업실')]
 ver = md5((root / 'designs/skins.css').read_bytes()).hexdigest()[:8]  # 바뀐 디자인이 바로 보이도록
 early = """<script>
@@ -11,7 +12,7 @@ early = """<script>
       const names = %s;
       let d = new URLSearchParams(location.search).get('d');
       if (d === null) { try { d = localStorage.getItem('chatbot_tool_preview_skin'); } catch (e) {} }
-      if (d === null || (d && !names.includes(d))) d = 'gallery-c';
+      if (d === null || (d && !names.includes(d))) d = 'main';
       if (d && names.includes(d)) document.documentElement.dataset.skin = d;
       let m = 'dark';
       try { m = localStorage.getItem('chatbot_tool_mode') || 'dark'; } catch (e) {}
@@ -88,5 +89,32 @@ swap('      function createFinalImageCard(item) {', '''      function finalTitle
 
       function createFinalImageCard(item) {''')
 assert s.count('</head>') == 1 and s.count('</body>') == 1
-s = s.replace('</head>', head).replace('</body>', bar)
-(root / 'preview.html').write_text(s, encoding='utf-8')
+(root / 'preview.html').write_text(s.replace('</head>', head).replace('</body>', bar), encoding='utf-8')
+
+# 실제 사이트: 확정안만 넣고 고르는 바는 뺌
+site_early = '''<script>
+    (() => {
+      let m = 'dark';
+      try { m = localStorage.getItem('chatbot_tool_mode') || 'dark'; } catch (e) {}
+      document.documentElement.dataset.mode = m === 'light' ? 'light' : 'dark';
+    })();
+  </script>'''
+site_head = f'''  <link rel="stylesheet" href="designs/skins.css?v={ver}" />
+  {site_early}
+</head>'''
+site_foot = '''  <script>
+    (() => {
+      const root = document.documentElement;
+      const modeBtn = document.getElementById('btnMode');
+      const markMode = () => { modeBtn.textContent = root.dataset.mode === 'light' ? '어둡게' : '밝게'; };
+      modeBtn.addEventListener('click', () => {
+        root.dataset.mode = root.dataset.mode === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('chatbot_tool_mode', root.dataset.mode); } catch (e) {}
+        markMode();
+      });
+      markMode();
+    })();
+  </script>
+</body>'''
+swap('<html lang="ko">', '<html lang="ko" data-skin="main" data-mode="dark">')
+(root / 'index.html').write_text(s.replace('</head>', site_head).replace('</body>', site_foot), encoding='utf-8')
