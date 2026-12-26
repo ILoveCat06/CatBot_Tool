@@ -305,3 +305,57 @@
   :root[data-site][data-mode] .yarn-loader .roll { transform: translateX(150px); }
   :root[data-site][data-mode] .yarn-loader .thread { stroke-dashoffset: .28; }
 }
+
+/* ---------- 프롬프트 탭 ---------- */
+:root[data-site][data-mode] {
+  #tabPrompt { display: flex; flex-direction: column; }
+  .prompt-col { display: contents; }
+  .simple-panel { order: 1; }
+  h2.panel-title { margin: 0; }
+  .tab-help { margin: -6px 0 16px; font-size: 14px; color: var(--text-sub); word-break: keep-all; }
+  #tabPrompt .panel-body > .field-label { margin-top: 20px; }
+  #tabPrompt .tab-help + .field-label { margin-top: 0; }
+  #promptInput { min-height: 190px; }
+  .answer-area { min-height: 130px; }
+
+  .plain-input {
+    width: 100%; min-height: 48px; padding: 12px 14px; font-size: 16px; color: var(--text-main); outline: 0;
+    background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; transition: border-color .15s, box-shadow .15s;
+  }
+  .plain-input::placeholder, .prompt-textarea::placeholder { color: var(--text-muted); }
+  .plain-input:focus { border-color: var(--point); box-shadow: 0 0 0 3px var(--tint); }
+  .target-row { display: flex; gap: 8px; align-items: center; }
+  .target-row .plain-input { flex: 1; min-width: 0; }
+  .target-row .toggle-row { flex: none; flex-wrap: nowrap; gap: 5px; }
+  .field-note { font-size: 13.5px; color: var(--warn); }
+  .field-note:not(:empty) { margin-top: 8px; }
+
+  .toggle-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toggle-btn { min-height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--text-sub); }
+  .target-row .toggle-btn { min-height: 48px; padding: 0 9px; }
+  .toggle-btn[aria-pressed="true"] { background: var(--tint); border-color: var(--point); color: var(--point); }
+  .level-seg { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 12px; }
+  .level-seg .seg-btn { min-height: 52px; font-size: 14.5px; line-height: 1.3; }
+  .level-seg small { display: block; font-size: 12.5px; font-weight: 500; opacity: .85; }
+
+  .btn-wide { display: block; width: 100%; margin-top: 22px; }
+  .preview-box { margin-top: 12px; }
+  .preview-box summary { padding: 8px 2px; font-size: 14px; font-weight: 600; color: var(--text-sub); cursor: pointer; }
+  .preview-box .prompt-textarea { min-height: 240px; margin-top: 6px; font-size: 14px; }
+
+  .report { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--bg-main); font-size: 14px; }
+  .report-head { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .report-head span { margin-left: 10px; font-size: 14px; font-weight: 500; color: var(--text-sub); }
+  .report-line { position: relative; padding: 5px 0 5px 24px; word-break: keep-all; }
+  .report-line::before { position: absolute; left: 2px; font-weight: 700; }
+  .report-line.ok::before { content: "✓"; color: var(--point); }
+  .report-line.warn { color: var(--warn); }
+  .report-line.warn::before { content: "!"; left: 6px; }
+  .report-line.note { padding-left: 0; margin-top: 4px; color: var(--text-sub); }
+  .report-items { display: block; margin-top: 2px; color: var(--text-main); overflow-wrap: anywhere; }
+
+  @media (min-width: 960px) {
+    #tabPrompt { flex-direction: row; align-items: flex-start; gap: 16px; }
+    .prompt-col { display: block; flex: 1; min-width: 0; }
+  }
+}

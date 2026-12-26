@@ -1268,7 +1268,7 @@
     .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
-  <link rel="stylesheet" href="style.css?v=bb6090e1" />
+  <link rel="stylesheet" href="style.css?v=d32cdd54" />
   <script>
     (() => {
       let m = 'dark';
@@ -1486,19 +1486,11 @@
 
     <!-- TAB 2: PROMPT COMPRESSION -->
     <section id="tabPrompt" class="hidden">
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title-group">
-            <span class="panel-title">프롬프트 압축 & 분석</span>
-          </div>
-        </div>
-        <div class="panel-body">
-          <label for="promptInput" class="field-label">원본 프롬프트</label>
-          <textarea
-            id="promptInput"
-            class="prompt-textarea"
-            placeholder="프롬프트를 여기에 입력하거나 붙여넣으세요..."
-          ></textarea>
+      <div class="prompt-col">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title-group"><h2 class="panel-title">1. 원본 넣기</h2></div></div>
+          <div class="panel-body">
+          <textarea id="promptInput" class="prompt-textarea" aria-label="원본 프롬프트" placeholder="줄이고 싶은 프롬프트를 붙여넣으세요"></textarea>
 
           <div class="stats-grid">
             <div class="stat-card">
@@ -1518,7 +1510,12 @@
               <div class="stat-value" id="statTokens">~0</div>
             </div>
           </div>
-
+          </div>
+        </div>
+        <div class="panel simple-panel">
+          <div class="panel-header"><div class="panel-title-group"><h2 class="panel-title">AI 없이 간단 정리</h2></div></div>
+          <div class="panel-body">
+          <p class="tab-help">공백이나 주석처럼 뜻에 영향이 적은 것만 지워요.</p>
           <div class="check-grid">
             <label class="check-item">
               <input type="checkbox" id="chkSpaces" checked />
@@ -1543,7 +1540,7 @@
           </div>
 
           <div class="prompt-actions">
-            <button type="button" id="btnRunCompress" class="btn-sm-primary">압축 실행</button>
+            <button type="button" id="btnRunCompress" class="btn-sm-primary">정리하기</button>
             <button type="button" id="btnCopyCompressed" class="btn-sm-ghost">복사</button>
             <button type="button" id="btnApplyCompressed" class="btn-sm-ghost">원본에 적용</button>
           </div>
@@ -1551,6 +1548,62 @@
           <div class="compress-output-wrap hidden" id="compressOutputWrap">
             <div class="savings-badge" id="savingsBadge"></div>
             <textarea id="promptOutput" class="prompt-textarea" readonly></textarea>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="prompt-col">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title-group"><h2 class="panel-title">2. 압축 지시문 만들기</h2></div></div>
+          <div class="panel-body">
+          <p class="tab-help">조건을 고르면 AI에게 줄 지시문이 완성돼요. 복사해서 평소 쓰는 AI 채팅에 붙여넣으세요.</p>
+
+          <label for="aiTarget" class="field-label">목표 글자 수</label>
+          <div class="target-row">
+            <input type="text" inputmode="numeric" id="aiTarget" class="plain-input" placeholder="비우면 최대한 짧게" autocomplete="off" />
+            <div class="toggle-row" id="aiRatio" role="group" aria-label="원본 대비 비율로 정하기">
+              <button type="button" class="toggle-btn" data-ratio="80">80%</button>
+              <button type="button" class="toggle-btn" data-ratio="60">60%</button>
+              <button type="button" class="toggle-btn" data-ratio="40">40%</button>
+            </div>
+          </div>
+          <div class="field-note" id="aiTargetNote" role="status"></div>
+
+          <div class="field-label">압축 정도</div>
+          <div class="seg-group level-seg" id="aiLevel" role="group" aria-label="압축 정도">
+            <button type="button" class="seg-btn" data-level="light">가볍게<small>문장 유지</small></button>
+            <button type="button" class="seg-btn" data-level="normal">보통<small>짧은 문장</small></button>
+            <button type="button" class="seg-btn" data-level="strong">강하게<small>키워드만</small></button>
+          </div>
+
+          <div class="field-label">꼭 남길 것</div>
+          <div class="toggle-row" id="aiKeep" role="group" aria-label="꼭 남길 것">
+            <button type="button" class="toggle-btn" data-keep="name">이름·호칭</button>
+            <button type="button" class="toggle-btn" data-keep="speech">말투 예시</button>
+            <button type="button" class="toggle-btn" data-keep="ban">금지 사항</button>
+            <button type="button" class="toggle-btn" data-keep="status">상태창 형식</button>
+            <button type="button" class="toggle-btn" data-keep="number">숫자 설정</button>
+          </div>
+          <label for="aiWords" class="field-label">그대로 남길 말</label>
+          <input type="text" id="aiWords" class="plain-input" placeholder="쉼표로 나눠 적기 (예: 마법 학교, 존댓말)" autocomplete="off" />
+
+          <button type="button" id="btnCopyInstruction" class="btn-primary-lg btn-wide">지시문 복사</button>
+          <details class="preview-box">
+            <summary>지시문 미리 보기</summary>
+            <textarea id="aiPreview" class="prompt-textarea" readonly aria-label="완성된 지시문"></textarea>
+          </details>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title-group"><h2 class="panel-title">3. AI 답 확인하기</h2></div></div>
+          <div class="panel-body">
+          <p class="tab-help">AI가 준 결과를 붙여넣으면 목표에 맞는지, 빠진 게 없는지 확인해요.</p>
+          <textarea id="aiAnswer" class="prompt-textarea answer-area" aria-label="AI가 준 결과" placeholder="AI의 답을 붙여넣으세요"></textarea>
+          <div class="report hidden" id="aiReport" role="status"></div>
+          <div class="prompt-actions hidden" id="aiResultActions">
+            <button type="button" id="btnCopyAnswer" class="btn-sm-primary">결과 복사</button>
+            <button type="button" id="btnCopyFix" class="btn-sm-ghost">수정 요청 복사</button>
+          </div>
           </div>
         </div>
       </div>
@@ -1641,6 +1694,7 @@
       const STORAGE_KEYS = {
         gridCols: 'chatbot_tool_v3_cols',
         draft: 'chatbot_tool_v3_draft',
+        tab: 'chatbot_tool_tab',
         toolbarCollapsed: 'chatbot_tool_v3_toolbar_collapsed',
         detailCollapsed: 'chatbot_tool_v3_detail_collapsed',
       };
@@ -3084,7 +3138,7 @@
       function runPromptCompression() {
         const original = els.promptInput.value || '';
         if (!original.trim()) {
-          showToast('압축할 프롬프트를 입력해 주세요.', 'warning');
+          showToast('정리할 프롬프트를 입력해 주세요.', 'warning');
           return;
         }
 
@@ -3159,14 +3213,27 @@
       }
 
       // --- Event Listeners ---
-      els.btnResetAll.addEventListener('click', resetAll);
+      els.btnResetAll.addEventListener('click', () => {
+        // 보고 있는 탭만 초기화
+        if (els.tabPrompt.classList.contains('hidden')) {
+          resetAll();
+          return;
+        }
+        els.promptOutput.value = '';
+        els.compressOutputWrap.classList.add('hidden');
+        document.dispatchEvent(new CustomEvent('prompt:reset'));
+        showToast('초기화되었습니다.', 'info');
+      });
 
+      function selectTab(tab) {
+        els.navTabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        els.tabViewer.classList.toggle('hidden', tab !== 'viewer');
+        els.tabPrompt.classList.toggle('hidden', tab !== 'prompt');
+      }
       els.navTabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const tab = btn.dataset.tab;
-          els.navTabBtns.forEach((b) => b.classList.toggle('active', b === btn));
-          els.tabViewer.classList.toggle('hidden', tab !== 'viewer');
-          els.tabPrompt.classList.toggle('hidden', tab !== 'prompt');
+          selectTab(btn.dataset.tab);
+          try { localStorage.setItem(STORAGE_KEYS.tab, btn.dataset.tab); } catch (e) {}
         });
       });
 
@@ -3434,8 +3501,8 @@
       els.btnApplyCompressed.addEventListener('click', () => {
         if (!els.promptOutput.value) return;
         els.promptInput.value = els.promptOutput.value;
-        updatePromptStats();
-        showToast('압축 결과를 원본에 적용했습니다.', 'success');
+        els.promptInput.dispatchEvent(new Event('input'));
+        showToast('정리한 결과를 원본에 적용했습니다.', 'success');
       });
 
       // --- Init ---
@@ -3452,12 +3519,17 @@
         }
 
         // 공유 링크가 우선이고, 없으면 마지막으로 작업하던 패턴을 복원
-        if (!tryLoadFromHash()) loadDraft();
+        if (!tryLoadFromHash()) {
+          loadDraft();
+          // 다른 앱에 다녀온 사이 새로고침돼도 보던 탭으로 돌아오기
+          try { if (localStorage.getItem(STORAGE_KEYS.tab) === 'prompt') selectTab('prompt'); } catch (e) {}
+        }
         syncVariablesFromUrl();
         state.draftReady = true;
         updatePromptStats();
       }
 
+      window.workshop = { copyToClipboard, showToast };
       init();
     })();
   </script>
@@ -3474,5 +3546,6 @@
       markMode();
     })();
   </script>
+  <script src="prompt.js?v=4244f055"></script>
 </body>
 </html>
