@@ -85,6 +85,7 @@ bikini
 greyscale|black_and_white|b&w|grayscale
 pleated_skirt
 frills|frill|frilled|frilly|ruffles
+open_clothes|open_clothing
 parted_lips
 teeth|bared_teeth
 hairband|hair_band
@@ -247,6 +248,7 @@ upper_teeth_only|upper_teeth
 legs|leg
 wrist_cuffs|detached_cuffs|wrist_cuff|wristcuff|wristcuffs
 v|peace_sign|v_sign
+feet_out_of_frame
 sketch|rough|rough_sketch
 sleeveless_shirt|sleeveless_blouse
 sleeveless_dress
@@ -838,6 +840,7 @@ green_jacket
 cake
 purple_bow
 seiza|sitting_on_knees
+heavy_breathing|panting
 blue_footwear|blue_boots|blue_shoes
 tokin_hat|tokin
 starry_sky
@@ -888,6 +891,7 @@ turtleneck_sweater
 sailor_dress
 santa_hat|christmas_hat|stocking_cap
 goggles_on_head|goggle_on_head
+age_difference|older_on_younger
 legs_up
 halloween
 partially_submerged
@@ -953,6 +957,7 @@ wide-eyed|eyes_wide|shocked_eyes|wide_eyed|wide_eyes
 dog_tail|african_wild_dog_tail
 6+boys|6+boy|6boy|6boys
 hat_ornament
+sports_bra
 school_bag|schoolbag
 asymmetrical_bangs|asymmetric_bangs
 stubble
@@ -960,8 +965,10 @@ stubble
 tanlines|tan_line|tanline|tan_lines
 head_rest|chin_rest
 plump|chubby|muchi
+tentacle_hair
 rabbit_girl
 purple_flower
+knees_together_feet_apart|knees_touching
 twins
 holding_umbrella|holding_parasol
 blue_bowtie
@@ -1046,6 +1053,7 @@ lollipop|lolipop|lollipops
 injury|injured|injuries|wounded|wounds
 2koma
 short_eyebrows
+breastplate|chest_plate|chestplate
 resolution_mismatch
 white_outline
 mirror|mirrors
@@ -1110,6 +1118,7 @@ handbag|hand_bag|purse
 light_rays
 lab_coat|labcoat
 jpeg_artifacts|jpeg_artefacts|jpegartifacts|jpg_artifacts
+leash
 blue_halo
 holding_flower
 eyeliner
@@ -1131,6 +1140,7 @@ unworn_hat|hat_off|hat_removed
 hand_on_another's_shoulder
 steaming_body
 korean_text|korean
+foot_out_of_frame
 meme_attire
 yukata
 adjusting_clothes
@@ -1362,6 +1372,7 @@ self-upload|self_upload
 leaning_back
 hand_on_headwear|hand_on_hat
 creature|creatures
+breast_pocket|chest_pocket|shirt_pocket
 name_tag|nametag
 basket
 partially_translated|partial_translation|partly_translated
@@ -1471,6 +1482,7 @@ ugoira
 holding_poke_ball|holding_pokeball
 magic
 balloon|balloons
+leg_lift|leg_raise|leg_raised|raised_leg
 highleg_one-piece_swimsuit
 hands_on_own_face|hands_on_face|hands_to_face
 cityscape
@@ -1648,6 +1660,7 @@ red_leotard
 autumn_leaves|fall_leaves
 against_wall
 drunk
+randoseru
 holding_bouquet
 air_bubble
 bread
@@ -1822,6 +1835,7 @@ blue_gemstone|sapphire_(gemstone)
 old
 holding_another's_wrist|grabbing_another's_wrist|wrist_grab
 crescent_hair_ornament
+imminent_kiss|almost_kiss|incipient_kiss
 kita_high_school_uniform
 oversized_clothes|oversized_clothing
 black_scarf
@@ -1850,6 +1864,8 @@ spiked_collar|spike_collar
 fat|overweight
 parasol
 loose_socks
+shoe_soles
+see-through_sleeves|transparent_sleeves
 source_larger
 deep_skin
 over_shoulder
@@ -1932,6 +1948,7 @@ animal_collar|dog_collar|pet_collar
 unworn_shoes|shoes_off|shoes_removed
 summer
 green_vest
+black_sports_bra
 dark_background
 purple_bowtie
 hooded_cloak
@@ -2268,6 +2285,7 @@ flat_color|flat_colors
 holding_ball
 white_wrist_cuffs
 bandaid_on_nose
+mind_control|brainwashing
 giantess
 flag_print
 vertical-striped_thighhighs
@@ -2306,6 +2324,7 @@ the_pose
 holding_pen
 dougi|fighting_kimono|gi
 between_fingers
+pregnant
 curtained_hair|ribbon_bangs
 prosthesis|prosthetic_limb
 jester_cap|jester_hat
@@ -2747,6 +2766,7 @@ gears|cog|cogs|gear
 black_armor
 school
 power_armor|power_armour|powered_armor|powered_armour
+hypnosis|hypnotism
 stomach_tattoo
 kissing_cheek|cheek_kiss|cheek_kiss|kiss_on_cheek
 food_print
@@ -2855,6 +2875,7 @@ side_cutout
 gym_shorts
 pink_pupils
 gourd
+animal_feet
 yellow_scarf
 unbuttoned_shirt
 orange_necktie
@@ -3051,6 +3072,7 @@ black_lips|black_lipstick
 fishing_rod|fishing_pole
 grey_socks|grey_kneehighs
 blue_fur
+mask_pull
 pom_pom_hair_ornament|hair_pom_pom
 tsundere
 paint_splatter
@@ -3116,6 +3138,7 @@ yellow_rose
 soccer_uniform
 collared_coat
 white_headband
+holding_leash
 ceiling
 wizard_hat
 big_belly|large_belly
@@ -3180,6 +3203,7 @@ bikini_tan
 hand_on_another's_thigh
 staring|stare
 holding_flag
+clothed_pokemon|hatted_pokemon
 map
 feather_hair|head_feathers
 horizontal_pupils|frog_eyes|goat_eyes
@@ -3337,6 +3361,7 @@ pink_apron
 flower_pot|flowerpot|plant_pot|pot_(plant)
 spoken_anger_vein
 aiming_at_viewer|pov_aiming
+foot_up
 numbered
 chef_hat
 laurel_crown
@@ -3391,6 +3416,7 @@ gekkoukan_high_school_uniform
 reflective_water
 sake_bottle
 rudder_footwear
+kindergarten_uniform
 single_hair_ring
 tongue_piercing
 lotus
@@ -3643,6 +3669,7 @@ pendant_choker
 heart-shaped_pillow|heart_pillow
 abstract
 hands_on_own_head
+clothed_animal
 shark
 patterned_clothing
 american_flag_dress
@@ -3664,6 +3691,7 @@ over-rim_eyewear|over-rim_glasses|over_rim_glasses
 club_(weapon)|club
 string_of_flags
 rubbing_eyes|eye_rub|rubbing_eye|wiping_eyes
+chain_leash|collar_with_chain
 2020
 very_long_sleeves
 arch
@@ -3846,6 +3874,7 @@ turnaround
 fewer_digits|3finger_hand
 shrimp|prawn
 buzz_cut
+corpse
 emoji
 mechanical_horns
 horseback_riding
@@ -4125,6 +4154,7 @@ team_rocket
 school_hat
 adjusting_gloves
 winged_helmet|wing_helmet
+cumulonimbus_cloud
 orange_scarf
 torch
 stitched_face
@@ -4306,6 +4336,7 @@ flame_print|fire_print
 sleeve_bow
 pond
 sweatband|sweat_band|sweat_bands|sweatbands
+knees_apart_feet_together
 chandelier
 tacet_mark_(wuthering_waves)
 wooden_bucket
@@ -4647,6 +4678,7 @@ neck
 broken_halo
 butterfly_on_hand|butterfly_on_finger
 pacifier|binky
+used_tissue|tissue_wad|tissue_wads
 desk_lamp
 scar_on_stomach
 sitting_in_tree|sitting_on_tree|tree_sitting
@@ -4749,6 +4781,7 @@ green-framed_eyewear|green-framed_glasses
 fur-trimmed_kimono
 rectangular_mouth|:[]|square_mouth
 handkerchief
+colored_shoe_soles
 brown_wings
 hand_puppet|handpuppet|hand_puppets
 tankini
@@ -4775,6 +4808,7 @@ crescent_print
 grabbing_another's_chin|chin_grab|chin_hold
 diamond_cutout
 wiping_tears
+grey_sports_bra
 snap-fit_buckle|quick_release_buckle|side_release_buckle
 cross-laced_dress
 kissing_forehead|forehead_kiss|kiss_on_forehead
@@ -4979,6 +5013,7 @@ multicolored_footwear
 purple_fire|purple_flame
 ryona
 mole_on_cheek
+harem_pants
 eagle
 pearl_bracelet
 halberd|pole_axe|poleaxe|pollaxe
@@ -5032,6 +5067,7 @@ blood_on_knife|blood-stained_knife|bloody_knife
 yasogami_school_uniform
 cheek_press|cheek_rub
 holographic_interface
+hair_lift
 yellow_socks|yellow_kneehighs
 thick_lips
 yellow_apron
@@ -5039,6 +5075,7 @@ holding_stylus
 log
 yellow_cape
 linear_hatching|line_shading
+cupping_hands|cupped_hands
 asian
 moon_(ornament)
 gamepad
@@ -5227,6 +5264,7 @@ cosplay_photo
 mechanization|robotification|robotization
 pink_wrist_cuffs
 shikigami|paper_ghost
+cheek_bulge|bulging_cheeks
 brown_sleeves
 dumbbell
 mesugaki|bitch_brat
@@ -5438,6 +5476,7 @@ single_horizontal_stripe
 clock_tower
 race_vehicle
 food-themed_clothes|food_themed_clothes
+eyelid_pull
 asa_no_ha_(pattern)
 holding_pizza
 tokyo-3_middle_school_uniform|tokyo-3_middle_school_uniform_(evangelion)
@@ -5612,6 +5651,7 @@ steampunk|steam_punk
 kissing_hand|hand_kiss
 \o/
 holding_ribbon
+blue_sports_bra
 glomp
 potara_earrings
 washing_machine
@@ -5667,6 +5707,7 @@ rainbow_hair
 gem_(symbol)|diamond_(emoji)|diamond_(symbol)
 buster_sword
 shaking
+two-tone_sports_bra
 character_age|age
 chimney
 short-sleeved_sweater|short_sleeve_sweater
@@ -6011,6 +6052,7 @@ arched_crown
 light_machine_gun
 recorder
 arm_between_legs
+leash_pull
 body_armor
 determined
 reindeer
@@ -6305,6 +6347,7 @@ kabuto_(helmet)|kabuto|samurai_helmet
 jersey_maid
 gerudo
 queen_(chess)
+cheek_pull|cheek_tug
 striped_hoodie
 fur_cloak
 jester
@@ -6515,6 +6558,7 @@ facing_up
 holding_cake
 rhodes_island_logo_(arknights)|rhodes_island_logo
 hand_on_headphones
+dirty_feet
 wrapped_candy
 snowflake_background
 karaoke
@@ -6596,6 +6640,7 @@ boy_sandwich|sandwich_(male)
 purple_robe
 tonfa
 sleeve_grab|sleeves_grab|sleeve_tug
+red_sports_bra
 orange_jumpsuit
 borderless_panels
 chain_headband
@@ -7387,6 +7432,7 @@ digital_dissolve
 taut_swimsuit
 step-siblings
 police_car
+see-through_veil
 wafer_stick|cookie_straw
 red_carpet
 carton
@@ -7440,6 +7486,7 @@ inktober
 crushing|crush
 white_undershirt
 flippers|swimfins
+sextuplets
 helmet_over_eyes
 holding_carton
 shippou_(pattern)
@@ -7583,6 +7630,7 @@ ray_gun|raygun
 hope's_peak_academy_school_uniform|kibougamine_gakuen_school_uniform
 pantyhose_under_swimsuit
 blob
+pink_sports_bra
 orange_pupils
 canteen
 bipod
@@ -7822,6 +7870,7 @@ brass_knuckles
 gae_dearg_(fate)|gae_dearg
 muffin|muffins
 shorts_tan
+bandaged_foot
 indian_clothes
 holding_crowbar
 bonsai
@@ -8003,10 +8052,12 @@ print_pants
 iridescent
 too_literal
 white_mouth
+claw_foot_bathtub
 band_(music)|band
 wax_seal|sealing_wax
 hololive_idol_uniform_(bright)|hololive_bright_outfit
 recurring_image|copy-paste|copy-pasted|copy-pasting
+mask_lift
 implied_extra_ears|pointless_headphones
 tactile_paving
 checkered_hairband
@@ -8151,6 +8202,7 @@ eye_print
 pirate_costume
 crescent_rose
 fly|flies
+imminent_hug|incipient_hug
 cloud_tattoo
 missing_eye
 eclipse
@@ -8275,6 +8327,7 @@ aqua_sailor_collar
 familiar
 school_of_fish
 sitting_on_water
+clothed_robot
 hand_on_another's_knee
 glands_of_montgomery
 drain_(object)
@@ -8718,6 +8771,7 @@ russia
 bruce_lee's_jumpsuit
 pipe_in_mouth
 piano_bench
+glove_pull
 intertwined_tails
 white_armband
 long_arms
@@ -8959,6 +9013,7 @@ blue_scales
 hockey_mask
 holding_palette
 charisma_break
+kindergarten|preschool
 impossible_sweater
 commissioner_insert
 armored_skirt
@@ -9001,6 +9056,7 @@ gerudo_set_(zelda)|gerudo_link
 art_study
 orange_wings
 canopy_(aircraft)|canopy
+paw_print_soles
 hume
 skull_hat_ornament
 crocodile
@@ -9162,6 +9218,7 @@ target
 frilled_bikini_top
 metal_baseball_bat
 object_request
+green_sports_bra
 dinosaur_costume
 unworn_legwear|legwear_removed
 plus_sign
@@ -9400,6 +9457,7 @@ fish_skeleton
 sleeve_rolled_up
 rose_bush
 screenshot
+kindergarten_bag
 ocarina
 thigh_straddling|thigh_straddle
 postbox_(outgoing_mail)|mail_collection_box|postbox
@@ -9450,6 +9508,7 @@ headwear_with_attached_mittens
 hat_pin
 jackal_boy
 cirno_day
+see-through_shawl
 purple_outline
 tiger_cub
 staff_of_homa_(genshin_impact)
@@ -9743,6 +9802,7 @@ air_jordan
 vehicle_request
 frankenstein's_monster_(cosplay)
 ghost_girl
+see-through_curtains|transparent_curtains
 eye_tattoo
 hemokinesis|blood_magic|blood_manipulation
 patterned_legwear
@@ -9835,6 +9895,7 @@ jackal_tail
 cutlass|cutlass_(sword)
 arena_(company)
 prolapse
+purple_sports_bra
 spool
 mauser_c96
 casino_card_table
@@ -9995,6 +10056,7 @@ spiked_gloves
 shirt_partially_removed
 wrestler
 folded_twintails
+cowgirl_(western)
 aqua_one-piece_swimsuit|aqua_swimsuit
 aqua_sweater
 two-tone_tail
@@ -10073,6 +10135,7 @@ fluff
 cracked_screen
 koi_dance
 spiked_knuckles
+toddler
 matoi_ryuuko_(cosplay)
 holding_coat
 hat_tug
@@ -10168,6 +10231,7 @@ butterfly_on_head
 komainu_boy
 marching_band
 comic_sans
+imminent_bite
 no_entry_sign
 clover_(flower)
 electrocution
@@ -10335,6 +10399,7 @@ flower_eyepatch
 knee_guards
 wing_piercing
 unworn_pantyhose|pantyhose_removed
+cupping_hand
 ground_shatter
 new_generations_(idolmaster)|new_generations
 ability_card_(touhou)
@@ -10349,6 +10414,7 @@ piglet
 bmw
 masamune_(ff7)|masamune_(ffvii)
 vs|versus
+see-through_raincoat|transparent_raincoat
 buddhist_nun
 gradient_gloves
 eyeball_hair_ornament
@@ -10447,6 +10513,7 @@ bucket_of_water
 kidnapped
 cosplay_request
 pretzel
+string_pull
 postage_stamp
 cherry_tree
 pitching
@@ -10691,6 +10758,7 @@ laundromat
 heisei_retro
 baby's-breath
 furoshiki_around_neck
+blindfold_lift
 weapon_name
 bikini_briefs
 cowl_neck
@@ -10808,6 +10876,7 @@ pink_weapon
 crying_emoji
 zanpakutou
 qilin_(mythology)|kirin_(mythology)
+eyewear_lift
 kubo_tite_(style)|kubo_taito_(style)
 bankai
 diamond_clan_outfit
@@ -10821,6 +10890,7 @@ neo_zeon
 pea_pod
 double_thumbs_up
 hanging_lantern
+orange_sports_bra
 welding_mask
 holding_skateboard
 groucho_glasses|funny_glasses
@@ -11070,6 +11140,7 @@ mature_eyes
 spoken_skull
 royal_navy_emblem_(azur_lane)
 headphones_over_headwear
+cape_lift
 alraune
 hymen
 strawberry_blossoms|strawberry_blossom
@@ -11151,6 +11222,7 @@ doppelganger
 white_sweater_vest
 gumroad_logo
 teaching
+slingshot_(weapon)
 horizontal_bar|chin-up_bar
 paprika_private_academy_school_uniform
 handle
@@ -11300,6 +11372,7 @@ heavy_metal
 umapyoi_densetsu
 searching
 chain_earrings
+cigarette_butt
 hand_in_pants
 holding_case
 i_heart...|i_love...
@@ -11339,6 +11412,7 @@ tit_(bird)
 flat_chest_joke
 eargasm
 ribbed_cardigan
+imminent_death
 crossed_fingers
 chaos_emerald
 brown_headband
@@ -11504,6 +11578,7 @@ nyotaimori|serving_food_on_female
 matching_hairstyle
 rowboat
 chicken_nuggets
+see-through_gloves
 rpg-7
 rope_around_neck
 frilled_bonnet|ruffled_bonnet
@@ -11637,6 +11712,7 @@ fruit_print
 holding_shuriken
 sock_dangle
 nodding
+tail_pull
 orange_feathers
 o-ring_dress
 floppy_disk
@@ -11751,6 +11827,7 @@ torn_ribbon
 yuzu_(fruit)
 erhu
 ice_cream_bar
+mixed-sex_combat
 extra_digits|extra_digit|extra_fingers|polydactyly
 sleepover|pajama_party|pajamas_party|slumber_party
 maple_tree
@@ -11790,6 +11867,7 @@ desktop_(computing)|windows_desktop
 holding_ticket
 transgender_flag
 sword_of_dios
+eyepatch_lift
 canards
 eel_boy
 kendo
@@ -12376,12 +12454,14 @@ saliva_swap
 engulfing_lightning_(genshin_impact)
 weapon_connection
 thumb_to_mouth
+mosaic_background
 funeral
 striped_leotard
 mini_santa_hat
 impossible_towel
 laevatein_(tail)
 ornate_clothes
+kindergarten_teacher
 skylight
 black_tears
 taco
@@ -12458,6 +12538,7 @@ semi-transparent
 raimon_school_uniform
 pepper_shaker
 choice
+scarf_pull
 feather_collar
 jaeger_(pacific_rim)
 year_of_the_monkey
@@ -12499,6 +12580,7 @@ pentagon_(shape)
 golden_retriever
 nissan_silvia
 multicolored_pantyhose
+mechanical_tentacles
 mobile_trace_suit
 strawberry_earrings
 green_male_swimwear
@@ -12899,6 +12981,7 @@ virgo_(constellation)
 uroko_(pattern)
 broken_bottle
 shotadom
+foot_bath
 oversized_zipper
 snow_leopard
 holding_kettle
@@ -13130,6 +13213,7 @@ human_village_(touhou)
 foreground_text
 kiss_chart
 tug
+brown_sports_bra
 sitting_on_log
 wimple
 orion_(constellation)
@@ -13231,6 +13315,7 @@ december
 white_lips
 premier_ball
 holding_pitchfork
+striped_sports_bra
 day_and_night
 tiger_ii
 warming_hands
@@ -13472,6 +13557,7 @@ bridge_piercing
 elephant_ears
 dripping_eye
 mars_(planet)
+veil_lift
 kujo_jotaro_(cosplay)
 wooden_shield
 welrod
@@ -13810,6 +13896,7 @@ armored_shoes
 magic_circuit
 haagen-dazs
 vietnamese_commentary
+see-through_cape
 sitting_on_fence
 spitting_blood
 implied_tail_plug
@@ -13886,6 +13973,7 @@ valve
 steyr_aug
 you_gonna_get_eaten
 bonk
+bandaid_on_foot
 rakuyo_(bloodborne)
 woollen_cap
 swiss_cheese
@@ -13908,6 +13996,7 @@ sprout_on_head
 gas_can
 toad_(animal)
 tri_rod
+see-through_headwear
 tnt_block_(minecraft)
 sand_writing
 prefect_team_(blue_archive)
@@ -14503,6 +14592,7 @@ boku_wa_sonzai_shiteinakatta
 white_streaks
 ledge
 london
+bouncing_hair
 giant_mushroom
 herb_bundle
 6_9
@@ -14674,6 +14764,7 @@ chest_on_pillow
 wooden_stool
 gith_(d&d)
 dogfight
+cord_pull
 holding_turret
 palette_hair_ornament
 lesbian_flag
@@ -14957,6 +15048,7 @@ osugaki
 chullo
 ei_ei_mun!
 frozen_lake
+cat_feet
 double_arm_hug
 the_lovers_(tarot)
 snorkel_in_mouth
@@ -15069,6 +15161,7 @@ cutlery
 no_nut_november
 snail_shell
 missing_poster
+clawed_feet
 bullet_earrings
 sword_in_head
 little_lyrical
@@ -15080,6 +15173,7 @@ grey_pajamas
 shanghai_neckline
 dashing
 bite_mark_on_thigh
+foot_wraps
 male_spitroast
 slit_throat
 elden_ring_(object)
@@ -15374,6 +15468,7 @@ jellyfish_girl
 ame_no_kisaki_academy_school_uniform
 celestial_globe
 tall_male
+imminent_hand_holding
 igloo
 blue_rope
 aqua_capelet
@@ -16589,6 +16684,7 @@ smoke_heart
 wrapped_in_blanket
 medusa_(rider)_(fate)_(cosplay)
 high-speed_train
+mechanical_foot
 incoming_kick
 kosei_high_school_uniform
 bikini_bottom_around_leg
@@ -16606,6 +16702,7 @@ reactive_armor
 sailor_venus_(cosplay)
 rivals
 superman_logo
+imminent_fight
 mustard_bottle
 mouth_guard
 looking_through_fingers
@@ -16825,6 +16922,7 @@ hand_on_knees
 poses
 juubako
 candy_print
+micro_uzi
 thick_tail
 xtransceiver
 tall_hat
@@ -17222,6 +17320,7 @@ infinite_stratos_academy_school_uniform
 house_of_cards
 family_portrait
 fukutaichou_badge
+see-through_capelet
 car_keys
 blind_obsession_(e.g.o)
 death_momoi_(meme)
@@ -17389,6 +17488,7 @@ kissing_leg
 miao_clothes
 armadillo
 umpire
+sleeve_pull
 gourmet_research_society_(blue_archive)
 kasugayama_high_school_uniform
 orihime_(tanabata)_(cosplay)
@@ -17649,6 +17749,7 @@ tiramisu
 stoned
 nutcracker
 ribboned_xiao_guan
+imminent_punch
 surgical_scissors
 maintenance
 mat_play
@@ -17659,6 +17760,7 @@ polka_dot_thighhighs
 creator_and_creation
 diamond-shaped_brooch
 moon_reflection
+eyewear_pull
 potato_wedges
 tomato_costume
 cradling_phone

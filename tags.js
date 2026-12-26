@@ -209,9 +209,9 @@
       return t;
     });
     checked = [...new Set(result)];
-    line(box, 'ok', `${tags.length}개 중 ${ok + fixed.length}개가 단부루 태그예요`);
+    line(box, 'ok', `${tags.length}개 중 ${ok + fixed.length}개는 단부루 태그로 확인했어요`);
     if (fixed.length) line(box, 'info', '정식 이름으로 고쳤어요', fixed.join(', '));
-    if (unknown.length) line(box, 'warn', '목록에 없는 말이에요. 잘 안 먹힐 수 있으니, 넣은 뒤 필요 없으면 눌러서 빼세요', unknown.join(', '));
+    if (unknown.length) line(box, 'warn', '이 사이트에서 확인하지 못한 태그예요. 실제로 있는 태그일 수도 있어요', unknown.join(', '));
   }
 
   function line(box, kind, text, items) {
