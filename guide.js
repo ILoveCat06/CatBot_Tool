@@ -21,7 +21,7 @@
     try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
   };
   const open = () => {
-    show(document.getElementById('tabPrompt').classList.contains('hidden') ? 'viewer' : 'prompt');
+    show(document.querySelector('.nav-tab-btn.active').dataset.tab);
     dialog.showModal();
     body.scrollTop = 0;
     dismissHint();

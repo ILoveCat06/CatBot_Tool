@@ -1268,7 +1268,7 @@
     .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .toast.warning { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
   </style>
-  <link rel="stylesheet" href="style.css?v=e97bf0fd" />
+  <link rel="stylesheet" href="style.css?v=1e94f1da" />
   <script>
     (() => {
       let m = 'dark';
@@ -1277,7 +1277,7 @@
     })();
   </script>
 </head>
-<body>
+<body data-tag-list="d9932ce6">
   <div class="app-shell">
     <!-- Top Header: position: relative (scrolls away naturally) -->
     <header class="app-header">
@@ -1290,8 +1290,9 @@
 
     <!-- Main Navigation Tabs -->
     <nav class="nav-tabs" aria-label="도구 탭">
-      <button type="button" class="nav-tab-btn active" data-tab="viewer">이미지 미리보기</button>
-      <button type="button" class="nav-tab-btn" data-tab="prompt">프롬프트 압축</button>
+      <button type="button" class="nav-tab-btn active" data-tab="viewer">미리보기</button>
+      <button type="button" class="nav-tab-btn" data-tab="prompt">글 압축</button>
+      <button type="button" class="nav-tab-btn" data-tab="tags">이미지 태그</button>
     </nav>
 
     <div class="guide-hint hidden" id="guideHint">
@@ -1622,6 +1623,58 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 3: IMAGE TAGS -->
+    <section id="tabTags" class="hidden">
+      <div class="prompt-col">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title-group"><h2 class="panel-title">1. 장면 적기</h2></div></div>
+          <div class="panel-body">
+          <textarea id="tagScene" class="prompt-textarea" aria-label="장면 설명" placeholder="예: 비 오는 골목에서 우산을 들고 웃고 있는 은발 소년"></textarea>
+          <div class="tag-missed" role="status"><span id="tagMissed"></span><span class="hidden" id="tagMissedHint">3번에서 AI에게 맡기면 채울 수 있어요.</span></div>
+          <details class="preview-box" id="pickerBox">
+            <summary>태그 골라 넣기</summary>
+            <input type="search" id="tagSearch" class="plain-input" placeholder="한국어나 영어로 찾기" aria-label="태그 찾기" autocomplete="off" />
+            <div class="tag-picker" id="tagPicker"></div>
+          </details>
+          </div>
+        </div>
+      </div>
+      <div class="prompt-col">
+        <div class="panel" id="tagResultPanel">
+          <div class="panel-header"><div class="panel-title-group"><h2 class="panel-title">2. 완성된 태그</h2></div></div>
+          <div class="panel-body">
+          <p class="tab-help" id="tagEmpty">장면을 적으면 단부루 태그로 바로 바꿔드려요.</p>
+          <div class="tag-row" id="tagChosen"></div>
+          <button type="button" class="btn-sm-ghost tag-undo hidden" id="btnTagUndo">AI 태그 빼고 처음으로</button>
+          <textarea id="tagOutput" class="prompt-textarea tag-output" readonly aria-label="완성된 태그"></textarea>
+          <div class="tag-options">
+            <label class="check-item"><input type="checkbox" id="chkQuality" /><span>품질 태그 붙이기</span></label>
+            <label class="check-item"><input type="checkbox" id="chkUnderscore" /><span>띄어쓰기를 _로</span></label>
+          </div>
+          <div class="action-row">
+            <button type="button" id="btnCopyTags" class="btn-primary-lg">태그 복사</button>
+            <button type="button" id="btnCopyNegative" class="btn-secondary-lg">제외 태그 복사</button>
+          </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title-group"><h2 class="panel-title">3. AI로 더 자세히</h2></div></div>
+          <div class="panel-body">
+          <p class="tab-help">사전에 없는 표현까지 바꾸고 싶을 때 써요. 지시문을 평소 쓰는 AI 채팅에 붙여넣고, 받은 답을 아래에 넣으세요.</p>
+          <div class="seg-group level-seg shape-seg" id="tagFill" role="group" aria-label="빈 부분 채우기">
+            <button type="button" class="seg-btn" data-fill="fill">어울리게 채우기<small>표정·구도·배경</small></button>
+            <button type="button" class="seg-btn" data-fill="only">적은 것만<small>더하지 않기</small></button>
+          </div>
+          <button type="button" id="btnTagInstruction" class="btn-primary-lg btn-wide">지시문 복사</button>
+          <label for="tagAnswer" class="field-label">AI의 답</label>
+          <textarea id="tagAnswer" class="prompt-textarea answer-area" placeholder="AI가 준 태그를 붙여넣으세요"></textarea>
+          <div class="report hidden" id="tagReport" role="status"></div>
+          <button type="button" id="btnUseTags" class="btn-secondary-lg btn-wide hidden">이 태그로 바꾸기</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- Lightbox Modal -->
@@ -1724,8 +1777,9 @@
       <h2 id="guideTitle">사용법</h2>
       <button type="button" id="btnGuideClose" class="btn-sheet-close" aria-label="사용법 닫기">✕</button>
       <div class="seg-group" role="group" aria-label="도구 고르기">
-        <button type="button" class="seg-btn" data-guide="viewer">이미지 미리보기</button>
-        <button type="button" class="seg-btn" data-guide="prompt">프롬프트 압축</button>
+        <button type="button" class="seg-btn" data-guide="viewer">미리보기</button>
+        <button type="button" class="seg-btn" data-guide="prompt">글 압축</button>
+        <button type="button" class="seg-btn" data-guide="tags">이미지 태그</button>
       </div>
     </div>
     <div class="guide-body">
@@ -1820,6 +1874,42 @@
           <details>
             <summary>추정 토큰 수는 정확한가요?</summary>
             <p>글자 수로 계산한 어림값이에요. 실제 토큰 수는 AI마다 달라요.</p>
+          </details>
+          <details>
+            <summary>초기화를 누르면 다 지워지나요?</summary>
+            <p>보고 있는 탭의 내용만 지워져요. 다른 탭에 적어둔 것은 그대로 남아요.</p>
+          </details>
+          <details>
+            <summary>입력한 내용은 어디에 저장되나요?</summary>
+            <p>지금 쓰는 브라우저에만 저장돼요. 이 사이트의 서버로 보내지 않아서 다른 사람은 볼 수 없어요. 여럿이 쓰는 기기라면 다 쓴 뒤 탭마다 초기화를 눌러주세요.</p>
+          </details>
+        </div>
+      </div>
+      <div data-guide-page="tags">
+        <p class="guide-intro">그리고 싶은 장면을 한국어로 적으면 그림 AI에 넣을 단부루 태그로 바꿔주는 도구예요.</p>
+        <ol class="guide-steps">
+          <li><strong>장면을 적어요</strong><span>예: 비 오는 골목에서 우산을 들고 웃고 있는 은발 소년</span></li>
+          <li><strong>찾은 태그를 확인해요</strong><span>필요 없는 태그는 눌러서 빼고, <b>태그 골라 넣기</b>에서 더 넣을 수 있어요.</span></li>
+          <li><strong>태그를 복사해요</strong><span>그림 AI의 프롬프트 칸에 붙여넣어요. <b>제외 태그</b>는 네거티브 프롬프트 칸에 넣어요.</span></li>
+          <li><strong>부족하면 AI에게 맡겨요</strong><span><b>지시문 복사</b>를 눌러 AI 채팅에 붙여넣고, 받은 답을 넣으면 실제로 있는 태그인지 확인해 줘요.</span></li>
+        </ol>
+        <h3 class="guide-sub">자주 묻는 것</h3>
+        <div class="guide-faq">
+          <details>
+            <summary>단부루 태그가 뭔가요?</summary>
+            <p>그림을 분류하려고 붙인 짧은 영어 이름표예요. 애니메이션풍 그림 AI는 이 태그로 배운 경우가 많아서, 문장보다 태그로 적을 때 더 잘 알아들어요.</p>
+          </details>
+          <details>
+            <summary>'아직 못 바꾼 말'은 뭔가요?</summary>
+            <p>사이트 사전에 없는 표현이에요. 비슷한 태그를 직접 찾거나, AI에게 맡기면 바꿀 수 있어요.</p>
+          </details>
+          <details>
+            <summary>목록에 없는 말이라고 나와요</summary>
+            <p>AI가 없는 태그를 지어냈거나, 드물게 쓰이는 태그예요. 넣어도 되지만 그림에 반영되지 않을 수 있어요. 목록에는 전체 이용가 태그만 담았어요.</p>
+          </details>
+          <details>
+            <summary>품질 태그는 꼭 넣어야 하나요?</summary>
+            <p>아니에요. 그림 AI마다 권하는 품질 태그가 달라요. 쓰는 곳에서 자동으로 붙여준다면 꺼두세요.</p>
           </details>
           <details>
             <summary>초기화를 누르면 다 지워지나요?</summary>
@@ -3378,8 +3468,13 @@
       // --- Event Listeners ---
       els.btnResetAll.addEventListener('click', () => {
         // 보고 있는 탭만 초기화
-        if (els.tabPrompt.classList.contains('hidden')) {
+        if (!els.tabViewer.classList.contains('hidden')) {
           resetAll();
+          return;
+        }
+        if (els.tabPrompt.classList.contains('hidden')) {
+          document.dispatchEvent(new CustomEvent('tags:reset'));
+          showToast('초기화되었습니다.', 'info');
           return;
         }
         els.promptOutput.value = '';
@@ -3392,6 +3487,7 @@
         els.navTabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
         els.tabViewer.classList.toggle('hidden', tab !== 'viewer');
         els.tabPrompt.classList.toggle('hidden', tab !== 'prompt');
+        document.getElementById('tabTags').classList.toggle('hidden', tab !== 'tags');
       }
       els.navTabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -3685,7 +3781,10 @@
         if (!tryLoadFromHash()) {
           loadDraft();
           // 다른 앱에 다녀온 사이 새로고침돼도 보던 탭으로 돌아오기
-          try { if (localStorage.getItem(STORAGE_KEYS.tab) === 'prompt') selectTab('prompt'); } catch (e) {}
+          try {
+            const tab = localStorage.getItem(STORAGE_KEYS.tab);
+            if (tab === 'prompt' || tab === 'tags') selectTab(tab);
+          } catch (e) {}
         }
         syncVariablesFromUrl();
         state.draftReady = true;
@@ -3710,7 +3809,9 @@
     })();
   </script>
   <script src="prompt.js?v=21746051"></script>
-  <script src="guide.js?v=7ca93919"></script>
+  <script src="guide.js?v=fb28c4f5"></script>
   <script src="check.js?v=e11ca2d8"></script>
+  <script src="tag-dict.js?v=bd6b8f08"></script>
+  <script src="tags.js?v=039e2410"></script>
 </body>
 </html>
